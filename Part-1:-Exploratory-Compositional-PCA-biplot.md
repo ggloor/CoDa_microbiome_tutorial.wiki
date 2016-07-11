@@ -1,0 +1,94 @@
+#### Read in the data table
+In R, you load your OTU table into a `data frame`. You need yo have some idea of what your table looks like before attempting to import. You may want to open the table in Excel to see what format it has and what headers.
+
+````
+d<-read.table("otu_table.txt", skip=1, header=T, sep="\t", stringsAsFactors=F, quote = "", check.names=F, row.names=1, comment.char="")
+````
+- `d` is the name we are using for our dataframe
+- `skip=1` Becasue we are using QIIME-style format, the table has an extra header line that must be skipped 
+- `header=T` our table has a header row (with sample names)
+- `sep="\t"` The columns are tab-separated
+- `stringsAsFactors=F, quote = "", check.names=F` these are here for parsing
+- `row.names=1` we are using the OTU IDs as rownames
+- `comment.char=""` this ignores the comment # in the headers
+
+Whenever you import a data table, you'll want to inspect it to ensure the data looks correct. Try some of the following commands:
+
+````
+head(d)
+dim(d)
+nrow(d)
+colnames(d)
+````
+
+We are going to filter our OTU table to remove very low count reads and zeros.
+
+Count the number of zeros in the table: 
+`sum(d == 0)`
+
+Since there are lots of zeros in this table, we should filter out low abundace OTUs. There are a number of ways you could filter [some examples here](https://github.com/mmacklai/16S/blob/master/manipulating_counts_table.md)
+
+````
+# Remove OTUs <= mean read count
+# But first, we need to remove the "taxonomy" column
+
+rownames(d)<-paste(rownames(d), d$taxonomy, sep="_")
+d$taxonomy <- NULL
+
+count <- 10
+d.1 <- data.frame(d[which(apply(d, 1, function(x){mean(x)}) > count),], check.names=F)
+````
+Now we will transform the data. We are using the the centred log-ratio, or CLR (Aitchison). This will turn our read counts into a relative abundace (abundance relative to the geometric mean of all OTUs per sample). This will allow us to retain the relationships between the individual components, but also puts the data in a geometric space where we can perform familiar statistics (and not violate CoDa).
+
+We are taking a logm so the zeros must be replaced with an estimate value
+````
+#samples must be ROWS (so transpose)
+d.czm <- cmultRepl(t(d.1),  label=0, method="CZM")
+```
+Calculate the CLR
+```
+#need to transpose because of cmultRepl
+d.clr <- t(apply(d.czm, 1, function(x){log(x) - mean(log(x))}))
+```
+Principal component analysis (PCA)
+````
+#features are COLUMNS
+d.pcx <- prcomp(d.clr)
+````
+
+Calculate the total variance and percent variance explained for our PCA axes
+```r
+d.mvar <- mvar(d.clr)
+```
+
+Let's plot the CoDa PCA biplot
+
+````
+# These are some hacks to get the plot to look OK
+# Make the number of points equal to the number of features (for labels)
+#   Use: "o" or "."
+
+points <- c(rep(".", length(dimnames(d.pcx$rotation)[[1]])))
+
+# We can also make the samples as points instead of labels
+
+samples <- c(rep("o", length(dimnames(d.pcx$x)[[1]])))
+
+# Color and text size for labels and points (vector of 2)
+#   The first is the sample lables, the second is the points (OTUs). 
+col=c("black",rgb(1,0,0,0.2))
+c=c(0.5, 2) #Relative scale, 1 is 100%
+````
+````
+biplot(d.pcx, cex=c, col=col, var.axes=F,
+    xlab=paste("PC1: ", round(sum(d.pcx$sdev[1]^2)/d.mvar, 3)),
+    ylab=paste("PC2: ", round(sum(d.pcx$sdev[2]^2)/d.mvar, 3)),
+    scale=0, ylabs=points, xlabs=samples
+)
+````
+If you would like a PDF of the plot, do the following:
+````
+pdf("PCA_plot.pdf")
+# The plotting code goes here
+dev.off()
+````
