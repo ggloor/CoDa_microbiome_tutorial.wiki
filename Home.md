@@ -13,4 +13,4 @@ Postdoctoral Fellow at the University of Western Ontario
 http://mmacklai.github.io
 
 ***
-The intention of this workshop is to give participants a background in Compositional Data Analysis (CoDa) for microbiome studies. At the end of the workshop you will have been introduced to CoDa, the what and why we use CoDa, and gain hands-on experience using CoDa analysis in R.
+The intention of this workshop is to give participants a background in Compositional Data Analysis (CoDa) for microbiome studies. At the end of the workshop you will have been introduced to CoDa, why you'd use CoDa, and gain hands-on experience using CoDa analysis in R.
