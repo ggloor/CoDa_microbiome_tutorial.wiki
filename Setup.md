@@ -1,5 +1,3 @@
-#### Setup
-
 Before we start, we need a working directory.
 
 Make a directory (folder) in a place where you can output files. For example, in your Documents folder.
