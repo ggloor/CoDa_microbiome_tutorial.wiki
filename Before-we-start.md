@@ -8,12 +8,12 @@ You can install base R as a direct download or via MacPorts (on OSX). You may al
 
 ##### 1. Install R
 For Windows :
-- Download the binary setup file for R from the following link. [R for Windows](https://cran.r-project.org/bin/windows/base/)
+- Download the binary setup file for R from the following link: [R for Windows](https://cran.r-project.org/bin/windows/base/)
 - Open the downloaded .exe file and Install R
 
 
 For Mac :
-- Download the appropriate version of .pkg file form the following link.[R for Mac](https://cran.r-project.org/bin/macosx/)
+- Download the appropriate version of .pkg file form the following link: [R for Mac](https://cran.r-project.org/bin/macosx/)
 - Open the downloaded .pkg file and Install R
 
 ##### 2. Install R Studio (optional)
