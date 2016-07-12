@@ -28,3 +28,20 @@ install.packages(compositions)
 install.packages(zCompositions)
 ````
 - We will also need ALDEx via Bioconductor. Follow the installation [here](https://bioconductor.org/packages/release/bioc/html/ALDEx2.html)
+
+***
+If you prefer to use command line R and haven't installed RStudio, you will want a text editor to work in.
+
+Some recommended ones:
+
+Windows and Mac:
+* [Atom](https://atom.io) - _Very modern_
+* [NotePad++](https://notepad-plus-plus.org) - _Use this if you have to. See note below_
+
+Mac:
+* [TextWrangler](http://www.barebones.com/products/textwrangler/) - _This is my favourite_
+
+
+_Tips for Notepad++:_
+* To view characters: view -> show symbol -> show end of line
+* Change from windows to unix encoding: settings -> preferences -> new document -> format
