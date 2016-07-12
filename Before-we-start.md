@@ -42,7 +42,7 @@ Mac:
 * [TextWrangler](http://www.barebones.com/products/textwrangler/) - _This is my favourite_
 
 Windows:
-* [NotePad++](https://notepad-plus-plus.org) - _Use this if you have to. See note below_
+* [NotePad++](https://notepad-plus-plus.org) - _Functional, but ugly. See note below_
 
 _Tips for Notepad++:_
 * To view characters: view -> show symbol -> show end of line
