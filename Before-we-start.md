@@ -37,6 +37,7 @@ Some recommended ones:
 Windows and Mac:
 * [Atom](https://atom.io) - _Very modern_
 * [NotePad++](https://notepad-plus-plus.org) - _Use this if you have to. See note below_
+* [Sublime Text](http://www.sublimetext.com) - _Much like Atom, but eventually has popups to upgrade_
 
 Mac:
 * [TextWrangler](http://www.barebones.com/products/textwrangler/) - _This is my favourite_
