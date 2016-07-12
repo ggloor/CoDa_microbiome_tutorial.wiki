@@ -34,7 +34,7 @@ If you prefer to use command line R and haven't installed RStudio, you will want
 
 Some recommended ones:
 
-Windows and Mac:
+Window, Mac, Linux:
 * [Atom](https://atom.io) - _Very modern_
 * [Sublime Text](http://www.sublimetext.com) - _Much like Atom, but eventually has popups to upgrade_
 
