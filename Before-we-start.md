@@ -36,7 +36,7 @@ install.packages(igraph)
 ````
 - We will also need ALDEx2 via Bioconductor. Follow the installation [here](https://bioconductor.org/packages/release/bioc/html/ALDEx2.html)
 
-- We will also need the code required to calculate $\phi$. This is experimental at the moment and can be obtained from
+- We will also need the code required to calculate phi. This is experimental at the moment and has been put into the 'chunk' directory in the course repository. It would be convenient to download this repository and to work inside it so that links to experimental code will work. When performing a phi calculation you will need to insert this bit of code into your R session: source("chunk/R/propr-functions.R")
 
 ***
 If you prefer to use command line R and haven't installed RStudio, you will want a text editor to work in.
