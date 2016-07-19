@@ -10,7 +10,8 @@ aldex.in<-d.r
 # we will keep more OTUs for this exercise
 # Remove OTUs <= mean read count
 count <- 1
-d.1 <- data.frame(d.r[which(apply(d.r, 1, function(x){mean(x)}) > count),], check.names=F)
+d.1 <- data.frame(d.r[which(apply(d.r, 1, function(x){mean(x)}) > count),], 
+    check.names=F)
 ````
 
 Generate a distribution of clr values. This is by Monte-Carlo sampling from a Dirichlet distribution, which is a good estimate for random sampling of molecules from a large population. 
@@ -49,7 +50,8 @@ g.df <- data.frame(Systematic.name=V(g)$name, cluster=g.clust$membership,
 big <- g.df[which(g.df$cluster.size >= 2),] colnames(big) <- colnames(g.df)
 
 # igraph: rename the cluster members by their genus name
-V(g)$name <- gsub("(^[A-Za-z]{3}).+", "\\1", as.vector(taxon[names(V(g)),"genus"]), perl=TRUE)
+V(g)$name <- gsub("(^[A-Za-z]{3}).+", "\\1", as.vector(taxon[names(V(g)),"genus"]), 
+    perl=TRUE)
 
 # igraph:
 plot(g, vertex.size=5, vertex.color=rgb(0,0,0,0.2), vertex.frame.color="white")
