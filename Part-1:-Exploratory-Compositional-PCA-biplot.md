@@ -70,6 +70,8 @@ d.pcx <- prcomp(d.clr)
 Calculate the total variance and percent variance explained for our PCA axes. The total variance is the sum of the squared standard deviations for each principle component.
 ```r
 d.mvar <- sum(d.pcx$sdev^2)
+PC1 <- paste("PC1: ", round(sum(d.pcx$sdev[1]^2)/d.mvar, 3))
+PC2 <- paste("PC2: ", round(sum(d.pcx$sdev[2]^2)/d.mvar, 3))
 ```
 
 Let's plot the CoDa PCA biplot
@@ -77,7 +79,7 @@ Let's plot the CoDa PCA biplot
 ````
 # These are some hacks to get the plot to look OK
 # Make the number of points equal to the number of features (for labels)
-#   Use: "o" or "."
+#   Use: "O" for the op samples, "A" for the ak samples, and "." for the taxa
 
 points <- c(rep(".", length(dimnames(d.pcx$rotation)[[1]])))
 
@@ -88,16 +90,32 @@ samples <- c(rep("A", length(grep("ak",rownames(d.pcx$x)))), rep("O", length(gre
 # Color and text size for labels and points (vector of 2)
 #   The first is the sample lables, the second is the points (OTUs). 
 col=c("black",rgb(1,0,0,0.2))
-c=c(0.5, 2) #Relative scale, 1 is 100%
+size=c(0.5, 2) #Relative scale, 1 is 100%
 ````
 ````
-biplot(d.pcx, cex=c, col=col, var.axes=T,
-    xlab=paste("PC1: ", round(sum(d.pcx$sdev[1]^2)/d.mvar, 3)),
-    ylab=paste("PC2: ", round(sum(d.pcx$sdev[2]^2)/d.mvar, 3)),
+biplot(d.pcx, cex=size, col=col, var.axes=T,
+    xlab=PC1, ylab=PC2,
     scale=0, ylabs=points, xlabs=samples
 )
 ````
-If you would like a PDF of the plot, do the following:
+
+The second biplot contains the genus names, and no arrows.
+col.g=c("black",rgb(1,0,0,0.4))
+size.g=c(0.5, 0.4) #Relative scale, 1 is 100%
+genera <- taxon[rownames(d.pcx$rotation), "genus"]
+short.gen <- gsub("(^[A-Za-z]{3}).+", "\\1", genera, perl=TRUE)
+
+````
+biplot(d.pcx, cex=size.g, col=col.g, var.axes=F,
+    xlab=paste("PC1: ", round(sum(d.pcx$sdev[1]^2)/d.mvar, 3)),
+    ylab=paste("PC2: ", round(sum(d.pcx$sdev[2]^2)/d.mvar, 3)),
+    scale=0, ylabs=short.gen, xlabs=samples
+)
+abline(h=0, lty=2, col=rgb(0,0,0,0.1))
+abline(v=0, lty=2, col=rgb(0,0,0,0.1))
+````
+
+If you would like a PDF of either plot, do the following:
 ````
 pdf("PCA_plot.pdf")
 # The plotting code goes here
