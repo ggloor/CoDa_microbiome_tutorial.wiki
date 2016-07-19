@@ -26,14 +26,17 @@ For Mac :
 - RStudio gives an interface to use R. If you are new to R you may want to use this. [Download RStudio](https://www.rstudio.com/products/rstudio/download/)
 
 ##### 3. Install packages
-- We will need three specific packages to do CoDa analysis
+- We will need several specific packages to do CoDa analysis
 - You will type this in your console
 
 ````
 install.packages(compositions)
 install.packages(zCompositions)
+install.packages(igraph)
 ````
-- We will also need ALDEx via Bioconductor. Follow the installation [here](https://bioconductor.org/packages/release/bioc/html/ALDEx2.html)
+- We will also need ALDEx2 via Bioconductor. Follow the installation [here](https://bioconductor.org/packages/release/bioc/html/ALDEx2.html)
+
+- We will also need the code required to calculate $\phi$. This is experimental at the moment and can be obtained from
 
 ***
 If you prefer to use command line R and haven't installed RStudio, you will want a text editor to work in.
