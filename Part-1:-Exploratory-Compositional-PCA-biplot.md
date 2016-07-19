@@ -23,7 +23,7 @@ nrow(d)
 colnames(d)
 ````
 
-We are going to filter our OTU table to remove very low count reads and zeros.
+We are going to generate a smaller random set of samples, and then filter our OTU table to remove very low count reads and zeros.
 
 Count the number of zeros in the table: 
 `sum(d == 0)`
