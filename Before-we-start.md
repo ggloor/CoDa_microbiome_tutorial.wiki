@@ -1,6 +1,10 @@
-### You should read the pdf documents that are in the code directory of this repository. The README.txt file contains the list in the recommended order. Several papers are cited in these documents, and these will be a useful adjunct to the discussions in the course.
+### Reading
 
-### You will need a working version of R and some packages for CoDaseq analysis
+You should read the pdf documents that are in the code directory of this repository. The README.txt file contains the list in the recommended order. Several papers are cited in these documents, and these will be a useful adjunct to the discussions in the course.
+
+### Computing Requirements
+
+You will need a working version of R and some packages for CoDaseq analysis
 
 You can install base R as a direct download or via MacPorts (on OSX). You may also want to install RStudio as an interface to work in 
 
