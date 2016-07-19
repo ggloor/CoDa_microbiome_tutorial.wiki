@@ -27,12 +27,11 @@ x <- aldex.clr(d.1, mc.samples=128, verbose=TRUE)
 d.sma.df <- propr.aldex.phi(x)
 ````
 
-The next functions are from igraph. Learning how to manipulate graphical objects is a complete course in itself!
+The next functions are from igraph. Learning how to manipulate graphical objects is a complete course in itself! This set of functions generates a connectivity graph for the taxa with low phi values. In the HMP oral dataset it is common to find pairs of OTUs from the same genera. It is less common to find clusters of mixed taxon clusters. In practice the taxon cutoff can be very low for transcriptomes and somewhat higher for microbiomes. Somewhere between 0.2 and 0.3 is a good place to start, and you should play with the cutoff a bit.
 
 ````
-# choose a cutoff. In practice this can be very low for transcriptomes 
-# and higher for microbiomes. Somewhere between 0.2 and 0.3 is a good place to start 
-phi.cutoff <- 0.3
+# choose a cutoff.  
+phi.cutoff <- 0.25
 
 # get the subset of OTUs that are joined by one or more low phi connections
 d.sma.lo.phi <- subset(d.sma.df, phi < phi.cutoff)
@@ -56,4 +55,3 @@ V(g)$name <- gsub("(^[A-Za-z]{3}).+", "\\1", as.vector(taxon[names(V(g)),"genus"
 # igraph:
 plot(g, vertex.size=5, vertex.color=rgb(0,0,0,0.2), vertex.frame.color="white")
 ````
-
