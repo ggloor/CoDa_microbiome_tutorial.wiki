@@ -31,7 +31,7 @@ The next functions are from igraph. Learning how to manipulate graphical objects
 
 ````
 # choose a cutoff. In practice this can be very low for transcriptomes 
-# and higher # for microbiomes. Somewhere between 0.2 and 0.3 is a good place to start 
+# and higher for microbiomes. Somewhere between 0.2 and 0.3 is a good place to start 
 phi.cutoff <- 0.3
 
 # get the subset of OTUs that are joined by one or more low phi connections
