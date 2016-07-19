@@ -1,11 +1,13 @@
 #### Read in the data table
-In R, you load your OTU table into a `data frame`. You need yo have some idea of what your table looks like before attempting to import. You may want to open the table in Excel to see what format it has and what headers.
+In R, you load your OTU table into a `data frame`. You need yo have some idea of what your table looks like before attempting to import. You may want to open the table in Excel to see what format it has and what headers. We will import both an OTU table and a table with corresponding taxon names. The OTU table is derived from the HMP oral dataset and was produced using the code in chunk/setup.R.
 
 ````
-d<-read.table("otu_table.txt", skip=1, header=T, sep="\t", stringsAsFactors=F, quote = "", check.names=F, row.names=1, comment.char="")
+d<-read.table("data/ak_vs_op.txt", header=T, sep="\t", stringsAsFactors=F, quote = "", check.names=F, row.names=1, comment.char="")
+
+taxon <- read.table("data/ak_vs_op_taxon.txt", sep="\t", header=T, row.names=1)
+
 ````
 - `d` is the name we are using for our dataframe
-- `skip=1` Becasue we are using QIIME-style format, the table has an extra header line that must be skipped 
 - `header=T` our table has a header row (with sample names)
 - `sep="\t"` The columns are tab-separated
 - `stringsAsFactors=F, quote = "", check.names=F` these are here for parsing
@@ -26,23 +28,31 @@ We are going to filter our OTU table to remove very low count reads and zeros.
 Count the number of zeros in the table: 
 `sum(d == 0)`
 
-Since there are lots of zeros in this table, we should filter out low abundace OTUs. There are a number of ways you could filter [some examples here](https://github.com/mmacklai/16S/blob/master/manipulating_counts_table.md)
+Since there are lots of zeros in this table, we should filter out low abundance OTUs. There are a number of ways you could filter [some examples here](https://github.com/mmacklai/16S/blob/master/manipulating_counts_table.md)
 
 ````
+# get a small sample of the data so that we are working with a manageable table size
+# working with the full table for some manipulations can take up to 5 minutes, so we are going to keep this quick
+
+# get the columns containing the two groups
+ak <- grep("ak", colnames(d))
+op <- grep("op", colnames(d))
+
+# pull a random sample of 10 each
+d.r <- data.frame(d[,sample(ak, 10)], d[,sample(op, 10)])
+
 # Remove OTUs <= mean read count
-# But first, we need to remove the "taxonomy" column
-
-rownames(d)<-paste(rownames(d), d$taxonomy, sep="_")
-d$taxonomy <- NULL
-
 count <- 10
-d.1 <- data.frame(d[which(apply(d, 1, function(x){mean(x)}) > count),], check.names=F)
+d.1 <- data.frame(d.r[which(apply(d.r, 1, function(x){mean(x)}) > count),], check.names=F)
+
+# how many OTUs are left?
 ````
 Now we will transform the data. We are using the the centred log-ratio, or CLR (Aitchison). This will turn our read counts into a relative abundace (abundance relative to the geometric mean of all OTUs per sample). This will allow us to retain the relationships between the individual components, but also puts the data in a geometric space where we can perform familiar statistics (and not violate CoDa).
 
 We are taking a log so the zeros must be replaced with an estimate value
 ````
-#samples must be ROWS (so transpose)
+# samples must be ROWS (so transpose)
+# from the zCompositons package, remember to load it!
 d.czm <- cmultRepl(t(d.1),  label=0, method="CZM")
 ```
 Calculate the CLR
@@ -53,12 +63,13 @@ d.clr <- t(apply(d.czm, 1, function(x){log(x) - mean(log(x))}))
 Principal component analysis (PCA)
 ````
 #features are COLUMNS
+# 
 d.pcx <- prcomp(d.clr)
 ````
 
-Calculate the total variance and percent variance explained for our PCA axes
+Calculate the total variance and percent variance explained for our PCA axes. The total variance is the sum of the squared standard deviations for each principle component.
 ```r
-d.mvar <- mvar(d.clr)
+d.mvar <- sum(d.pcx$sdev^2)
 ```
 
 Let's plot the CoDa PCA biplot
@@ -72,7 +83,7 @@ points <- c(rep(".", length(dimnames(d.pcx$rotation)[[1]])))
 
 # We can also make the samples as points instead of labels
 
-samples <- c(rep("o", length(dimnames(d.pcx$x)[[1]])))
+samples <- c(rep("A", length(grep("ak",rownames(d.pcx$x)))), rep("O", length(grep("op",rownames(d.pcx$x)))) )
 
 # Color and text size for labels and points (vector of 2)
 #   The first is the sample lables, the second is the points (OTUs). 
@@ -80,7 +91,7 @@ col=c("black",rgb(1,0,0,0.2))
 c=c(0.5, 2) #Relative scale, 1 is 100%
 ````
 ````
-biplot(d.pcx, cex=c, col=col, var.axes=F,
+biplot(d.pcx, cex=c, col=col, var.axes=T,
     xlab=paste("PC1: ", round(sum(d.pcx$sdev[1]^2)/d.mvar, 3)),
     ylab=paste("PC2: ", round(sum(d.pcx$sdev[2]^2)/d.mvar, 3)),
     scale=0, ylabs=points, xlabs=samples
