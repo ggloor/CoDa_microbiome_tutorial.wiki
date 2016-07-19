@@ -47,7 +47,7 @@ d.1 <- data.frame(d.r[which(apply(d.r, 1, function(x){mean(x)}) > count),], chec
 
 # how many OTUs are left?
 ````
-Now we will transform the data. We are using the the centred log-ratio, or CLR (Aitchison). This will turn our read counts into a relative abundace (abundance relative to the geometric mean of all OTUs per sample). This will allow us to retain the relationships between the individual components, but also puts the data in a geometric space where we can perform familiar statistics (and not violate CoDa).
+Now we will transform the data. We are using the the centred log-ratio, or CLR (Aitchison).One of the issues when working with proportions, relative abundances or normalized counts is that the differences between OTU values is not linear. This will turn our read counts into a ratio abundance (abundance as a ratio to the geometric mean of all OTUs per sample). This will allow us to retain the relationships between the individual components, but also puts the data in linear space where we can perform familiar statistics (and not violate CoDa). 
 
 We are taking a log so the zeros must be replaced with an estimate value
 ````
