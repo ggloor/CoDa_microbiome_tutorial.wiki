@@ -14,3 +14,9 @@ http://mmacklai.github.io
 
 ***
 The intention of this workshop is to give participants a background in Compositional Data Analysis (CoDa) for microbiome studies. At the end of the workshop you will have been introduced to CoDa, why you'd use CoDa, and gain hands-on experience using CoDa analysis in R.
+
+***
+#### Pre-course readings
+
+* [The data we have: multivariate compositional data](https://github.com/ggloor/Host_Microbe_2016/blob/master/multi_comp.pdf)
+* [CoDa and sequencing](https://github.com/ggloor/Host_Microbe_2016/blob/master/coda_seq.pdf)
