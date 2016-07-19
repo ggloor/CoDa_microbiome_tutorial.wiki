@@ -27,7 +27,7 @@ For Mac :
 
 ##### 3. Install packages
 - We will need several specific packages to do CoDa analysis
-- You will type this in your console
+- You will type (or copy and paste) this in your console
 
 ````
 install.packages(compositions)
