@@ -100,12 +100,13 @@ biplot(d.pcx, cex=size, col=col, var.axes=T,
 ````
 
 The second biplot contains the genus names, and no arrows.
+
+````
 col.g=c("black",rgb(1,0,0,0.4))
 size.g=c(0.5, 0.4) #Relative scale, 1 is 100%
 genera <- taxon[rownames(d.pcx$rotation), "genus"]
 short.gen <- gsub("(^[A-Za-z]{3}).+", "\\1", genera, perl=TRUE)
 
-````
 biplot(d.pcx, cex=size.g, col=col.g, var.axes=F,
     xlab=paste("PC1: ", round(sum(d.pcx$sdev[1]^2)/d.mvar, 3)),
     ylab=paste("PC2: ", round(sum(d.pcx$sdev[2]^2)/d.mvar, 3)),
