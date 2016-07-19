@@ -3,6 +3,15 @@ Load the ALDEx library (needs to have been previously installed)
 library(ALDEx2)
 library(graph)
 source("chunk/R/propr-functions.R")
+
+colours <- c("indianred1", "steelblue3",  "skyblue1", "mediumorchid","royalblue4", "olivedrab3",
+   "pink", "#FFED6F", "mediumorchid3", "ivory2", "tan1", "aquamarine3", "#C0C0C0",
+    "mediumvioletred", "#999933", "#666699", "#CC9933", "#006666", "#3399FF",
+   "#993300", "#CCCC99", "#666666", "#FFCC66", "#6699CC", "#663366", "#9999CC", "#CCCCCC",
+   "#669999", "#CCCC66", "#CC6600", "#9999FF", "#0066CC", "#99CCCC", "#999999", "#FFCC00",
+   "#009999", "#FF9900", "#999966", "#66CCCC", "#339966", "#CCCC33", "#EDEDED"
+)
+
 ````
 We will use the same random table from before (d.r) and make a copy for ALDEx
 ````
