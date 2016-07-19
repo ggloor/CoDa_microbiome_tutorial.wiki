@@ -17,7 +17,7 @@ The intention of this workshop is to give participants a background in Compositi
 
 The workshop will focus on hands-on application of three main methods.
 
-1. Exploratory data analysis using the compositional biplot which shows the variance in both the samples and the taxa on one plot.
+1. Exploratory data analysis using the compositional PCA biplot which shows the variance in both the samples and the taxa on one plot.
 2. Proper correlation and association analysis using the latest methods including the phi-metric and the SPIEC-EASI tool.
 3. Examination of differential abundance under a compositional approach using the ALDEx2 tool.
 
