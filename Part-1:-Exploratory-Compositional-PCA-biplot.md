@@ -2,8 +2,9 @@
 In R, you load your OTU table into a `data frame`. You need to have some idea of what your table looks like before attempting to import. You may want to open the table in Excel to see what format it has and what headers. We will import both an OTU table and a table with corresponding taxon names. The OTU table is derived from the HMP oral dataset and was produced using the code in chunk/setup.R.
 
 ````r
+# This is the read counts table
 d<-read.table("data/ak_vs_op.txt", header=T, sep="\t", stringsAsFactors=F, quote = "", check.names=F, row.names=1, comment.char="")
-
+#This is the corresponding taxonomy information for the OTUs in the read counts table
 taxon <- read.table("data/ak_vs_op_taxon.txt", sep="\t", header=T, row.names=1)
 
 ````
@@ -23,6 +24,7 @@ nrow(d)
 colnames(d)
 ````
 **Q:** _How many samples are there in this data table? How many OTUs?_
+
 
 We are going to generate a smaller random set of samples, and then filter our OTU table to remove very low count reads and zeros.
 
@@ -54,39 +56,54 @@ d.1 <- data.frame(d.r[which(apply(d.r, 1, function(x){mean(x)}) > count),], chec
 ````
 **Q:** _How many OTUs are left?_
 
-Now we will transform the data. We are using the the centred log-ratio, or CLR (Aitchison).One of the issues when working with proportions, relative abundances or normalized counts is that the differences between OTU values is not linear. This will turn our read counts into a ratio abundance (abundance as a ratio to the geometric mean of all OTUs per sample). This will allow us to retain the relationships between the individual components, but also puts the data in linear space where we can perform familiar statistics (and not violate CoDa). 
+
+Now we will transform the data. We are using the the centred log-ratio, or CLR (Aitchison). One of the issues when working with proportions, relative abundances, or normalized counts is that the differences between OTU values is not linear. This will turn our read counts into a ratio abundance (abundance as a ratio to the geometric mean of all OTUs per sample). This will allow us to retain the relationships between the individual components, but also puts the data in linear space where we can perform familiar statistics (and not violate CoDa). The geometric mean will also sale our values so that zero is average relative abundance, and OTUs will be higher (positive) or lower (negative) than the geometric mean of zero.
 
 We are taking a log so the zeros must be replaced with an estimate value
 ````r
-# samples must be ROWS (so transpose)
-# from the zCompositons package, remember to load it!
+# samples must be ROWS, so the data frame will be transposed using t()
+# These functions are from the zCompositons package, remember to load it!: library(zCompositions)!
 d.czm <- cmultRepl(t(d.1),  label=0, method="CZM")
 ```
 Calculate the CLR
 ```r
-#need to transpose because of cmultRepl
+# The table needs to be transposed again (samples as COLUMNS)
 d.clr <- t(apply(d.czm, 1, function(x){log(x) - mean(log(x))}))
+# The output will have samples as ROWS
 ```
 Principal component analysis (PCA)
 ````r
-#features are COLUMNS
-# 
+# Samples must be ROWs and features/OTUs as COLUMNS
 d.pcx <- prcomp(d.clr)
 ````
 
-Calculate the total variance and percent variance explained for our PCA axes. The total variance is the sum of the squared standard deviations for each principle component.
+
+Calculate the total variance and percent variance explained for our PCA axes. The total variance is the sum of the squared standard deviations for each principal component.
 ```r
+# Sum the total variance
 d.mvar <- sum(d.pcx$sdev^2)
+# Calculate the PC1 and PC2 variance
 PC1 <- paste("PC1: ", round(sum(d.pcx$sdev[1]^2)/d.mvar, 3))
 PC2 <- paste("PC2: ", round(sum(d.pcx$sdev[2]^2)/d.mvar, 3))
+# We are pasting together the component name and the variance to make an axes label
+# Look at the PC1 variable by typing it in your console
 ```
 
 Let's plot the CoDa PCA biplot
 
 ````r
+# The basic biplot function:
+
+biplot(d.pcx, var.axes=T, scale=0)
+````
+- `scale=0` will scale the plot based on the samples. Use `scale=1` to scale based on features
+- `var.axes=T` If TRUE the second set of points have arrows representing them as (unscaled) axes
+
+The basic plot is a little hard to read and interpret. We will modify the code to make it look better
+````r
 # These are some hacks to get the plot to look OK
 # Make the number of points equal to the number of features (for labels)
-#   Use: "O" for the op samples, "A" for the ak samples, and "." for the taxa
+#    Use: "O" for the op samples, "A" for the ak samples, and "." for the taxa
 
 points <- c(rep(".", length(dimnames(d.pcx$rotation)[[1]])))
 
@@ -99,12 +116,22 @@ samples <- c(rep("A", length(grep("ak",rownames(d.pcx$x)))), rep("O", length(gre
 col=c("black",rgb(1,0,0,0.2))
 size=c(0.5, 2) #Relative scale, 1 is 100%
 ````
+
 ````r
+# Add all the label information into the biplot code
 biplot(d.pcx, cex=size, col=col, var.axes=T,
     xlab=PC1, ylab=PC2,
     scale=0, ylabs=points, xlabs=samples
 )
 ````
+It's ALWAYS important to keep checking your data. Try:
+````r
+summary(d.pcx)
+````
+We can also generate a screeplot:  
+`screeplot(d.pcx)`
+
+**Q:** _What do these outputs tell you?_
 
 The second biplot contains the genus names, and no arrows.
 
