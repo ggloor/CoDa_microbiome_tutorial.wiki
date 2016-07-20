@@ -51,6 +51,7 @@ Since there are lots of zeros in this table, we should filter out low abundance 
 ````r
 # Remove OTUs with a mean read count across all samples less than or equal to our cutoff
 # Note: we are now working with our subsampled data frame (d.r), the original data (d) remains unaltered
+
 count <- 10 #this is the chosen cutoff
 d.1 <- data.frame(d.r[which(apply(d.r, 1, function(x){mean(x)}) > count),], check.names=F)
 ````
