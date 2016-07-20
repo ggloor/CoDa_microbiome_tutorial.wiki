@@ -1,7 +1,7 @@
 #### Read in the data table
 In R, you load your OTU table into a `data frame`. You need yo have some idea of what your table looks like before attempting to import. You may want to open the table in Excel to see what format it has and what headers. We will import both an OTU table and a table with corresponding taxon names. The OTU table is derived from the HMP oral dataset and was produced using the code in chunk/setup.R.
 
-````
+````r
 d<-read.table("data/ak_vs_op.txt", header=T, sep="\t", stringsAsFactors=F, quote = "", check.names=F, row.names=1, comment.char="")
 
 taxon <- read.table("data/ak_vs_op_taxon.txt", sep="\t", header=T, row.names=1)
@@ -16,7 +16,7 @@ taxon <- read.table("data/ak_vs_op_taxon.txt", sep="\t", header=T, row.names=1)
 
 Whenever you import a data table, you'll want to inspect it to ensure the data looks correct. Try some of the following commands:
 
-````
+````r
 head(d)
 dim(d)
 nrow(d)
@@ -30,7 +30,7 @@ Count the number of zeros in the table:
 
 Since there are lots of zeros in this table, we should filter out low abundance OTUs. There are a number of ways you could filter [some examples here](https://github.com/mmacklai/16S/blob/master/manipulating_counts_table.md)
 
-````
+````r
 # get a small sample of the data so that we are working with a manageable table size
 # working with the full table for some manipulations can take up to 5 minutes, so we are going to keep this quick
 
@@ -50,18 +50,18 @@ d.1 <- data.frame(d.r[which(apply(d.r, 1, function(x){mean(x)}) > count),], chec
 Now we will transform the data. We are using the the centred log-ratio, or CLR (Aitchison).One of the issues when working with proportions, relative abundances or normalized counts is that the differences between OTU values is not linear. This will turn our read counts into a ratio abundance (abundance as a ratio to the geometric mean of all OTUs per sample). This will allow us to retain the relationships between the individual components, but also puts the data in linear space where we can perform familiar statistics (and not violate CoDa). 
 
 We are taking a log so the zeros must be replaced with an estimate value
-````
+````r
 # samples must be ROWS (so transpose)
 # from the zCompositons package, remember to load it!
 d.czm <- cmultRepl(t(d.1),  label=0, method="CZM")
 ```
 Calculate the CLR
-```
+```r
 #need to transpose because of cmultRepl
 d.clr <- t(apply(d.czm, 1, function(x){log(x) - mean(log(x))}))
 ```
 Principal component analysis (PCA)
-````
+````r
 #features are COLUMNS
 # 
 d.pcx <- prcomp(d.clr)
@@ -76,7 +76,7 @@ PC2 <- paste("PC2: ", round(sum(d.pcx$sdev[2]^2)/d.mvar, 3))
 
 Let's plot the CoDa PCA biplot
 
-````
+````r
 # These are some hacks to get the plot to look OK
 # Make the number of points equal to the number of features (for labels)
 #   Use: "O" for the op samples, "A" for the ak samples, and "." for the taxa
@@ -92,7 +92,7 @@ samples <- c(rep("A", length(grep("ak",rownames(d.pcx$x)))), rep("O", length(gre
 col=c("black",rgb(1,0,0,0.2))
 size=c(0.5, 2) #Relative scale, 1 is 100%
 ````
-````
+````r
 biplot(d.pcx, cex=size, col=col, var.axes=T,
     xlab=PC1, ylab=PC2,
     scale=0, ylabs=points, xlabs=samples
@@ -101,7 +101,7 @@ biplot(d.pcx, cex=size, col=col, var.axes=T,
 
 The second biplot contains the genus names, and no arrows.
 
-````
+````r
 col.g=c("black",rgb(1,0,0,0.4))
 size.g=c(0.5, 0.4) #Relative scale, 1 is 100%
 genera <- taxon[rownames(d.pcx$rotation), "genus"]
@@ -117,7 +117,7 @@ abline(v=0, lty=2, col=rgb(0,0,0,0.1))
 ````
 
 If you would like a PDF of either plot, do the following:
-````
+````r
 pdf("PCA_plot.pdf")
 # The plotting code goes here
 dev.off()
