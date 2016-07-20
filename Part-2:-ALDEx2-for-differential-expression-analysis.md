@@ -1,7 +1,7 @@
 Load the ALDEx library (needs to have been previously installed)  
 `library(ALDEx2)`
 
-We will use the same subsampled table from before (`d.r`) and make a copy for ALDEx
+We will use the same subsampled table from before (`d.r`), but use a more lenient cutoff for our OTUs
 ````r
 # We will keep more OTUs for this exercise by using a lower cutoff
 # Remove OTUs <= mean read count
