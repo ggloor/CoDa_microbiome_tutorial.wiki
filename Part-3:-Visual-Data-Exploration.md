@@ -3,7 +3,7 @@ We will show how to use the clr values, and the ALDEx output to generate bar plo
 
 ###Part 1: generating strip charts showing difference by taxonomic level
 
-First copy and paste this function into you console
+First copy and paste this function into your console
 
 ````r
 # a function to plot strip charts at various taxonomic levels, cutoffs and x axes
