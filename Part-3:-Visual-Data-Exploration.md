@@ -71,7 +71,7 @@ dev.off()
 
 ###Part 2: an example bargraph at the genus level
 
-````
+````r
 # get a vector of genus names in the same order as in the dataset
 
 tax <- taxon[rownames(d.1), "genus"]
@@ -142,11 +142,11 @@ par(fig=c(0.6,1,0,1), new=TRUE)
 legend(x="center", legend=tax.abund, col=colours, lwd=5, cex=0.8, border=NULL)
 ````
 
-###Part 3: Principle co-ordinates plots similar to those found in:
+###Part 3: Principal co-ordinates plots similar to those found in:
 
 Arumugam, M., Raes, J., et al. (2011) Enterotypes of the human gut microbiome, Nature, doi://10.1038/nature09944
 
-````
+````r
 # from enterotypes tutorial
 # http://enterotype.embl.de/enterotypes.html
 
