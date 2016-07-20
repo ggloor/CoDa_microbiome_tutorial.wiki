@@ -26,5 +26,5 @@ The workshop will focus on hands-on application of three main methods.
 
 Before the course, please read the materials listed on the sidebar for background.
 
-You should already have a working version of R installed on your laptop, and be able to load the required packages (see "Before we begin" and "Setup" for instructions)
+You should already have a working version of R installed on your laptop, and be able to load the required packages (see "Before we start" and "Setup" for instructions)
 
