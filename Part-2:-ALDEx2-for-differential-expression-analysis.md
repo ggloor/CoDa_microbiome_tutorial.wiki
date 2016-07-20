@@ -1,7 +1,7 @@
 Load the ALDEx library (needs to have been previously installed)  
 `library(ALDEx2)`
 
-We will use the same subsampled table from before (d.r) and make a copy for ALDEx
+We will use the same subsampled table from before (`d.r`) and make a copy for ALDEx
 ````r
 # We will keep more OTUs for this exercise by using a lower cutoff
 # Remove OTUs <= mean read count
@@ -11,37 +11,42 @@ aldex.in <- data.frame(d.r[which(apply(d.r, 1, function(x){mean(x)}) > count),],
 ````
 Make a vector of conditions. This must be in the same order and the same number as the columns (samples) of the input table (aldex.in)
 ````r
-conds<-c(rep("ak", length(grep("ak", colnames(aldex.in)))), rep("op", length(grep("op", colnames(aldex.in)))))
+# Make a list of the number of ak samples and the number of op samples
+# NOTE: This only works if all your samples are ordered with one group first and the other group following
+#     If your table is not set up this way, you will have to order the columns
 
-op<-rep("td", length(grep("op", colnames(aldex.in))))
-ak<-rep("bm", length(grep("ak", colnames(aldex.in))))
+ak<-rep("ak", length(grep("ak", colnames(aldex.in))))
+op<-rep("op", length(grep("op", colnames(aldex.in))))
 
+#Combine into one vector
 conds<-c(ak,op)
 
-#shortform
-#conds<-c(rep("td", length(grep("td", colnames(aldex.in)))), rep("bm", length(grep("bm", colnames(aldex.in)))))
+## CHECK this vector in your console by typing: conds
+#    This should match the order and number of columns you have: colnames(aldex.in)
+
+# Shortform way to do this:
+#conds<-c(rep("ak", length(grep("ak", colnames(aldex.in)))), rep("op", length(grep("op", colnames(aldex.in)))))
 ````
 
-Generate a distribution of clr values. This is by Monte-Carlo sampling from a Dirichlet distribution, which is a good estimate for random sampling of molecules from a large population. This estimate gives us a range of clr values for zero count OTUs, rather than a constant point estimate we used in the biplots (CZM estimaten)
+Generate a distribution of clr values. This is by Monte-Carlo sampling from a Dirichlet distribution, which is a good estimate for random sampling of molecules from a large population. This estimate gives us a range of clr values for zero count OTUs, rather than a constant point estimate we used in the biplots (CZM estimation)
 ````r
-# this is the main ALDEx function for all downstream analyses
+# This is the main ALDEx function for all downstream analyses
 # mc.samples=128 is often sufficient. This is the number of Monte-Carlo samples from the Dirichlet distribution
 x <- aldex.clr(aldex.in, mc.samples=128, verbose=TRUE)
 ````
 Perform t-test between conditions
 ````r
-# both Welches and Wilcoxon t-test, plus a Benjamini-Hochberg multiple test correction
+# Both Welches and Wilcoxon rank-sum t-test, plus a Benjamini-Hochberg multiple test correction
 x.tt <- aldex.ttest(x, conds, paired.test=FALSE)
-# calculate effect size (standardized mean difference)
-x.effect <- aldex.effect(x, conds, include.sample.summary=FALSE, verbose=TRUE)
 ````
+
 Estimate effect size and the within and between condition values
 ````r
-# calculate effect size (standardized mean difference)
-# include indiv. samples or not with include.sample.summary
-x.effect <- aldex.effect(x, conds, include.sample.summary=TRUE, verbose=TRUE)
-
-# Combine the results in one table
+# Calculate effect size (standardized mean difference)
+x.effect <- aldex.effect(x, conds, include.sample.summary=FALSE, verbose=TRUE)
+````
+Combine the results in one table
+````r
 x.all <- data.frame(x.tt, x.effect)
 ````
 Write a .txt table with your results
@@ -49,7 +54,7 @@ Write a .txt table with your results
 write.table(x.all, file="aldex_output.txt", sep="\t", quote=F, col.names=NA)
 ````
 
-MA and MV (Effect) Plots
+MA and MW (Effect) Plots
 ````r
 pdf("MA.pdf")
 aldex.plot(x.all, type="MA", test="welch")
@@ -60,7 +65,7 @@ aldex.plot(x.all, type="MW", test="welch")
 dev.off()
 ````
 Find significant OTUs by p-value, and effect size cutoff
-Welche's t-test and Wilcoxon non-parametric test are both supported
+Welches t-test and Wilcoxon rank-sum non-parametric test are both supported
 ````r
 psig <- rownames(x.all)[which(x.all$we.eBH < 0.05 & abs(x.all$effect) > 1)]
 # what are the taxa that are significant?
