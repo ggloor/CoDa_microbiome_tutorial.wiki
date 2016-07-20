@@ -2,7 +2,10 @@ We will show how to use the clr values, and the ALDEx output to generate bar plo
 
 ````
 # a function to plot strip charts at various taxonomic levels, cutoffs and x axes
-aldex.stripchart <- function(aldex.out=x.all, taxa.level="genus", x.axis="diff.btw", cex=0.8, cutoff=0.1){
+aldex.stripchart <- function(
+    aldex.out=x.all, taxa.level="genus", 
+    x.axis="diff.btw", cex=0.8, cutoff=0.1)
+  {
   # aldex.out holds the new data frame
   # taxa.level is the column name from the taxon file
   # x.axis should be either diff.btw (difference) or effect
