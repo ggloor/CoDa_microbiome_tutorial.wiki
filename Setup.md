@@ -34,7 +34,7 @@ library(zCompositions)
 
 The Dataset
 ------
-The example data we are using is from the Human Microbiome Project (HMP) and are 16S rRNA gene sequenced samples from Attached keratinized gingiva (gums) (ak) and ??? (op)
+The example data we are using is from the Human Microbiome Project (HMP) and are 16S rRNA gene sequenced samples from Attached keratinized gingiva (gums) (ak) and Outside the gum plaque (op)
 
 #### Using your own data
 
