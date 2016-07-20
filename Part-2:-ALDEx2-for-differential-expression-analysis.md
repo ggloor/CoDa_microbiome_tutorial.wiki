@@ -68,9 +68,9 @@ Find significant OTUs by p-value, and effect size cutoff
 Welches t-test and Wilcoxon rank-sum non-parametric test are both supported
 ````r
 # Get the OTUs with a Benjamini-Hochberg corrected p-value less than 0.05, AND an effect size greater than 1
-
-sig.ak <- rownames(x.all)[which(x.all$we.eBH < 0.05 & x.all$effect > 1)]
-sig.op <- rownames(x.all)[which(x.all$we.eBH < 0.05 & x.all$effect < -1)]
+# OTUs with a higher relative abundance in op will have positive effect values, OTUs higher in op will have negative effect values
+sig.ak <- rownames(x.all)[which(x.all$we.eBH < 0.05 & x.all$effect < -1)]
+sig.op <- rownames(x.all)[which(x.all$we.eBH < 0.05 & x.all$effect > 1)]
 
 # What are the taxa that are significant?
 # Using the OTU names, we can get the taxonomy from our taxon table
