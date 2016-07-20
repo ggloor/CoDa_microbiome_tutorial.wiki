@@ -5,29 +5,29 @@ Make a directory (folder) in a place where you can output files. For example, in
 Next, download the otu_table from data to your working directory
 
 Now open R (or RStudio) and set your working directory by typing the commands in your Console:
-````
+````r
 setwd("...")
 ````
 
 in which, the "..." is the specific pathway, e.g.,
 
 in Windows: 
-````
+````r
 setwd("C:/Users/User Name/Documents/FOLDER")
 ````
 
 in Macs:
-````
+````r
 setwd("/Users/User Name/Documents/FOLDER")
 ````
 
 #### Load packages
 We need to load the packages we'll be using. You will have had to previously installed the packages.
-````
+````r
 library(compositions)
 ````
 And then
-````
+````r
 library(zCompositions)
 ````
 
@@ -41,17 +41,17 @@ The taxon table should be a tab-delimited file with row names matching (exactly!
 
 Example OTU and taxon tables are given below (note that spaces are used instead of tabs in this example).
 
-````
+````r
 # sample OTU table format
 OTU_IDs    A1    A20    A3    B6    B10 ...
 o1         10    100     3    59      9 ...
 o2          0      2     5    46      8 ...
-....
+...
 
 # sample taxon table format
 OTU_IDs    phylum            family               genus 
 o1         Proteobacteria    Neisseriaceae        Simonsiella
 o2         Fusobacteria      Fusobacteriaceae     Leptotrichia
-....
+...
 
 ````
