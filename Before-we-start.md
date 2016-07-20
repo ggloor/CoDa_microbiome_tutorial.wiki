@@ -1,6 +1,6 @@
 ### Reading
 
-You should read the pdf documents that are in the code directory of this repository. The README.txt file contains the list in the recommended order. Several papers are cited in these documents, and these will be a useful adjunct to the discussions in the course.
+You should read the pdf documents that are in the code directory of this repository, listed on the sidebar of this Wiki. Several papers are cited in these documents, and these will be a useful adjunct to the discussions in the course.
 
 ### Computing Requirements
 
