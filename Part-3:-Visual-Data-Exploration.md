@@ -1,5 +1,5 @@
 
-We will show how to use the clr values, and the ALDEx output to generate bar plots and cluster diagrams, and strip charts for visual display and additional data exploration. 
+We will show how to use the clr values, and the ALDEx output to generate bar plots and cluster diagrams, strip charts for visual display and additional data exploration, and additional code as we find things that are useful. 
 
 ###Part 1: generating strip charts showing difference by taxonomic level
 
@@ -140,4 +140,48 @@ barplot(d1.P[,clust.d1$order], space=0, col=colours, las=2, axisnames=F)
 par(fig=c(0.6,1,0,1), new=TRUE)
 
 legend(x="center", legend=tax.abund, col=colours, lwd=5, cex=0.8, border=NULL)
+````
+
+###Part 3: Principle co-ordinates plots similar to those found in:
+
+Arumugam, M., Raes, J., et al. (2011) Enterotypes of the human gut microbiome, Nature, doi://10.1038/nature09944
+
+````
+# from enterotypes tutorial
+# http://enterotype.embl.de/enterotypes.html
+
+library(cluster)
+library(clusterSim)
+library(ade4)
+                  
+# determine the optimal number of clusters for the dataset using the mediod
+# as a midpoint
+
+nclusters= (0)
+
+# cluster of 1 returns NaN
+for (k in 2:11) { 
+    # find mediod clusters and return a vector of clusters
+    data.cluster_temp <- as.vector(pam(dist.d1.clr, k)$cluster)
+    # determine the fit to the cluster
+    nclusters[k] <- index.G1(t(d1.clr),data.cluster_temp,  d = dist.d1.clr,
+    centrotypes = "medoids")
+}
+
+# plot the results. Higher is better and suggests 2 groups
+plot(nclusters, type="h", xlab="k clusters", ylab="CH index")
+
+# make a vector of the optimal cluster	
+data.cluster <- as.vector(pam(dist.d1.clr, k)$cluster)
+
+# pcoa analysis using the Aitchison distance calculated for the 
+# dendrogram
+# this is an ade4 function
+obs.pcoa=dudi.pco(dist.d1.clr, scannf=F, nf=3)
+# plot the pico
+s.class(obs.pcoa$li, fac=as.factor(data.cluster), grid=F, col=c(2,4)) 
+
+# add text labels 
+text(obs.pcoa$li,labels=colnames(d1.clr),cex=0.8)
+
 ````
