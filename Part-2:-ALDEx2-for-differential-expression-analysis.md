@@ -81,4 +81,8 @@ x.all[sig.ak,]
 
 ````
 
-**Q:** _What is the Effect Size in ALDEx? What does it mean?_
+- **Q:** _What is the Effect Size in ALDEx? What does it mean?_
+
+Advanced questions:  
+- **Q:** _Why/when would you use a Wilcoxon rank-sum t-test vs a Welches t-test?_
+- **Q:** _What happens to zeros?_
