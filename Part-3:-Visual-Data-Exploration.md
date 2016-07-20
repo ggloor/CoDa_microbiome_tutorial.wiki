@@ -3,7 +3,8 @@ We will show how to use the clr values, and the ALDEx output to generate bar plo
 
 
 ***
-* [Stripcharts](https://github.com/ggloor/CoDa_microbiome_tutorial/wiki/Part-3%3A-Visual-Data-Exploration#part-1-generating-strip-charts-showing-difference-by-taxonomic-level)
+* [Stripchart](https://github.com/ggloor/CoDa_microbiome_tutorial/wiki/Part-3%3A-Visual-Data-Exploration#part-1-generating-strip-charts-showing-difference-by-taxonomic-level)
+* [Barplot](https://github.com/ggloor/CoDa_microbiome_tutorial/wiki/Part-3%3A-Visual-Data-Exploration#part-2-an-example-bargraph-at-the-genus-level)
 
 ***
 
