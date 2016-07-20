@@ -1,4 +1,4 @@
-**CoDa Workshop**
+### CoDa Workshop
 * [Before we start](https://github.com/ggloor/Host_Microbe_2016/wiki/Before-we-start)
 * [Setup](https://github.com/ggloor/Host_Microbe_2016/wiki/Setup)
 * [Part 1: Exploratory Compositional PCA biplot](https://github.com/ggloor/Host_Microbe_2016/wiki/Part-1:-Exploratory-Compositional-PCA-biplot)
