@@ -50,6 +50,7 @@ aldex.stripchart <- function(
 Now we can do a couple of exploratory plots. You can play with the variables a bit. 
 
 -what can we observe about membership in each sample type?
+
 -How can grouping up be misleading?
 
 ````
