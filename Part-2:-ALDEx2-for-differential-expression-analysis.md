@@ -34,7 +34,7 @@ Generate a distribution of clr values. This is by Monte-Carlo sampling from a Di
 # mc.samples=128 is often sufficient. This is the number of Monte-Carlo samples from the Dirichlet distribution
 x <- aldex.clr(aldex.in, mc.samples=128, verbose=TRUE)
 ````
-Perform t-test between conditions
+Perform t-test between conditions (ak vs op)
 ````r
 # Both Welches and Wilcoxon rank-sum t-test, plus a Benjamini-Hochberg multiple test correction
 x.tt <- aldex.ttest(x, conds, paired.test=FALSE)
