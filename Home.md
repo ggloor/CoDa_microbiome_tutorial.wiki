@@ -1,5 +1,5 @@
-Welcome
-----
+### Welcome
+
 Welcome to the **CoDaSeq workshop** at [Exploring Human Host-Microbiome Interactions in Health and Disease](https://registration.hinxton.wellcome.ac.uk/events/item.aspx?e=582), Wednesday September 7th from 9:30am to 12pm.
 
 This workshop will be hosted and instructed by:
@@ -14,8 +14,8 @@ And assisted by:
 Postdoctoral Fellow at the University of Western Ontario  
 http://mmacklai.github.io
 
-The Workshop
-----
+### The Workshop
+
 The intention of this workshop is to give participants a background in Compositional Data Analysis (CoDa) for microbiome studies. At the end of the workshop you will have been introduced to CoDa, why you'd use CoDa, and gain hands-on experience using CoDa analysis in R.
 
 The workshop will focus on hands-on application of three main methods.
@@ -24,8 +24,7 @@ The workshop will focus on hands-on application of three main methods.
 2. Proper correlation and association analysis using the latest methods including the phi-metric and the SPIEC-EASI tool.
 3. Examination of differential abundance under a compositional approach using the ALDEx2 tool.
 
-Before the Workshop
-----
+### Before the Workshop
 
 Before the course, please read the materials listed on the sidebar for background.
 
