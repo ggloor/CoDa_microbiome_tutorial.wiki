@@ -86,3 +86,4 @@ x.all[sig.ak,]
 Advanced questions:  
 - **Q:** _Why/when would you use a Wilcoxon rank-sum t-test vs a Welches t-test?_
 - **Q:** _What happens to zeros?_
+- **Q:** _What are the relative abundance values (e.g. rab.all, rab.win.ak, rab.win.op) relative to?_
