@@ -5,7 +5,7 @@ We will show how to use the clr values, and the ALDEx output to generate bar plo
 
 First copy and paste this function into you console
 
-````
+````r
 # a function to plot strip charts at various taxonomic levels, cutoffs and x axes
 aldex.stripchart <- function(
     aldex.out=x.all, group.label="genus", 
@@ -58,7 +58,7 @@ Now we can do a couple of exploratory plots. You can play with the variables a b
 
 -How can grouping up be misleading?
 
-````
+````r
 aldex.stripchart(aldex.out=x.all, group.label="genus", x.axis="diff.btw", cex=0.8, cutoff=0.1)
 aldex.stripchart(aldex.out=x.all, group.label="genus", x.axis="effect", cex=0.8, cutoff=0.1)
 aldex.stripchart(aldex.out=x.all, group.label="phylum", x.axis="diff.btw", cex=0.8, cutoff=0.1)
