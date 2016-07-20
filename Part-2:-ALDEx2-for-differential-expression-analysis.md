@@ -69,11 +69,15 @@ Welches t-test and Wilcoxon rank-sum non-parametric test are both supported
 ````r
 # Get the OTUs with a Benjamini-Hochberg corrected p-value less than 0.05, AND an effect size greater than 1
 
-sig <- rownames(x.all)[which(x.all$we.eBH < 0.05 & abs(x.all$effect) > 1)]
+sig.ak <- rownames(x.all)[which(x.all$we.eBH < 0.05 & x.all$effect > 1)]
+sig.op <- rownames(x.all)[which(x.all$we.eBH < 0.05 & x.all$effect < -1)]
 
 # What are the taxa that are significant?
 # Using the OTU names, we can get the taxonomy from our taxon table
-taxon[sig,]
+taxon[sig.ak,]
+
+# We can also look at the ALDEx output for the significant OTUs
+x.all[sig.ak,]
 
 ````
 
