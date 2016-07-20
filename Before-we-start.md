@@ -29,11 +29,10 @@ For Mac :
 - We will need several specific packages to do CoDa analysis
 - You will type (or copy and paste) this in your console
 
-````
-install.packages(compositions)
-install.packages(zCompositions)
-install.packages(igraph)
-````
+`install.packages(compositions)`  
+`install.packages(zCompositions)`  
+`install.packages(igraph)`  
+
 - We will also need ALDEx2 via Bioconductor. Follow the installation [here](https://bioconductor.org/packages/release/bioc/html/ALDEx2.html)
 
 - We will also need the code required to calculate phi. This is experimental at the moment and has been put into the 'chunk' directory in the course repository. It would be convenient to download this repository and to work inside it so that links to experimental code will work. When performing a phi calculation you will need to ensure that the chunk directory is available 
