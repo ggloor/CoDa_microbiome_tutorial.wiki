@@ -34,11 +34,13 @@ library(zCompositions)
 
 The Dataset
 ------
-The example data we are using is from the Human Microbiome Project (HMP) and are 16S rRNA gene sequenced samples from ??? (ak) and ??? (op)
+The example data we are using is from the Human Microbiome Project (HMP) and are 16S rRNA gene sequenced samples from Attached keratinized gingiva (gums) (ak) and ??? (op)
 
 #### Using your own data
 
-Our data files are expected to be in a very simple format. Please ensure that they are in the following format if you are using your own data. 
+You are welcome to bring your own data to work though.
+
+Data files are expected to be in a very simple format. Please ensure that they are in the following format if you are using your own data. 
 
 ### _It is absolutely essential that if you bring your own raw data that you bring tables of raw OTU counts and NOT tables of proportions or normalized abundances!_
 
