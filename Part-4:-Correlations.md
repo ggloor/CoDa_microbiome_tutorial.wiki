@@ -1,4 +1,5 @@
 Load the ALDEx library (needs to have been previously installed)
+We also include a set of predefined colours
 ````
 library(ALDEx2)
 library(graph)
@@ -16,16 +17,16 @@ colours <- c("indianred1", "steelblue3",  "skyblue1", "mediumorchid","royalblue4
 We will use the same random table from before (d.r) and make a copy for ALDEx
 ````
 aldex.in<-d.r
-# we will keep more OTUs for this exercise
+# Keep only those OTUs with a mean count of less than 1 for this exercise
 # Remove OTUs <= mean read count
 count <- 1
 d.1 <- data.frame(d.r[which(apply(d.r, 1, function(x){mean(x)}) > count),], 
     check.names=F)
 ````
 
-Generate a distribution of clr values. This is by Monte-Carlo sampling from a Dirichlet distribution, which is a good estimate for random sampling of molecules from a large population. 
+Generate a distribution of clr values. This is by Monte-Carlo sampling from a Dirichlet distribution, and is a good estimate for random sampling of molecules from a large population into a set with a set number of molecules. 
 
-Then calculate the phi statistic. This is a strength of association measure, and small values mean that the ratios between the OTUs is close to being constant.
+Then calculate the phi statistic. This is a strength of association measure, and small values mean that the ratios between the OTUs are close to a constant in all samples.
 ````
 # this is the main ALDEx function for all downstream analyses
 # mc.samples=128 is often sufficient. 
@@ -36,7 +37,7 @@ x <- aldex.clr(d.1, mc.samples=128, verbose=TRUE)
 d.sma.df <- propr.aldex.phi(x)
 ````
 
-The next functions are from igraph. Learning how to manipulate graphical objects is a complete course in itself! This set of functions generates a connectivity graph for the taxa with low phi values. In the HMP oral dataset it is common to find pairs of OTUs from the same genera. It is less common to find clusters of mixed taxon clusters. In practice the taxon cutoff can be very low for transcriptomes and somewhat higher for microbiomes. Somewhere between 0.2 and 0.3 is a good place to start, and you should play with the cutoff a bit.
+The next functions are from igraph. Learning how to manipulate graphical objects is a complete course in itself! This set of functions generates a connectivity graph for the taxa with low phi values. In the HMP oral dataset it is common to find pairs of OTUs from the same genera, likely indicating suboptimal OTU clustering. It is less common to find clusters of mixed taxon clusters. In practice the taxon cutoff can be very low for transcriptomes and somewhat higher for microbiomes. Somewhere between 0.2 and 0.3 is a good place to start, and you should play with the cutoff a bit.
 
 ````
 # choose a cutoff.  
@@ -48,8 +49,9 @@ d.sma.lo.phi <- subset(d.sma.df, phi < phi.cutoff)
 # igraph: convert the connections into a graphical object
 g <- graph.data.frame(d.sma.lo.phi, directed=FALSE)
 
-# igraph: group by clusters
+# igraph: find the clusters
 g.clust <- clusters(g)
+
 # make a table to examine the cluster membership by hand
 g.df <- data.frame(Systematic.name=V(g)$name, cluster=g.clust$membership, 
     cluster.size=g.clust$csize[g.clust$membership])
@@ -59,14 +61,18 @@ big <- g.df[which(g.df$cluster.size >= 2),]
 colnames(big) <- colnames(g.df)
 
 # igraph: rename the cluster members by their genus name
+# gsub(pattern, replacement, strings, perl-syntax)
 V(g)$name <- gsub("(^[A-Za-z]{3}).+", "\\1", as.vector(taxon[names(V(g)),"genus"]), 
     perl=TRUE)
 
 # igraph:
+# vertex.size controls point and text color
+# vertex.color controls point color
+# vertex.frame controls point outline color
 plot(g, vertex.size=5, vertex.color=rgb(0,0,0,0.2), vertex.frame.color="white")
 ````
 
-Now we will add these taxa to a biplot made from this dataset. We must generate the clr object from data that has had 0 values replaced. 
+Now we will add these taxa to a biplot made from this dataset. We must regenerate the clr object from data that has had 0 values replaced. 
 
 ````
 # this is exactly the same procedure as for the biplot example, 
@@ -87,7 +93,13 @@ biplot(d.pcx, cex=size.g, col=col.g, var.axes=F,
     ylab=paste("PC2: ", round(sum(d.pcx$sdev[2]^2)/d.mvar, 3)),
     scale=0, xlabs=samples
 )
+
+# get the names of the clusters in big
 lev <- factor(big$cluster)
+
+# step through each cluster and plot the genus name
+# at the point in the biplot that the OTU would have been plotted
+# OTU positions are in pcx$rotation
 for(i in as.numeric(levels(lev))){ nms <- rownames(big)[big$cluster==i]
 text(d.pcx$rotation[nms,][,1], d.pcx$rotation[nms,][,2],
 labels = gsub("(^[A-Za-z]{3}).+", "\\1", taxon[rownames(big)[big$cluster==i],"genus"], 
