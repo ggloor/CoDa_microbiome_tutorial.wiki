@@ -12,7 +12,7 @@
 * [CoDa and sequencing](https://github.com/ggloor/CoDa_microbiome_tutorial/blob/master/coda_seq.pdf)
 
 ***
-
+### Examples
 * [First biplot](https://github.com/ggloor/CoDa_microbiome_tutorial/blob/master/first_biplot.pdf)
 * [Simple biplot](https://github.com/ggloor/CoDa_microbiome_tutorial/blob/master/make_interpret_biplot.pdf)
 * [First comparison](https://github.com/ggloor/CoDa_microbiome_tutorial/blob/master/first_comparison.pdf)
