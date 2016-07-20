@@ -57,4 +57,9 @@ Now we can do a couple of exploratory plots. You can play with the variables a b
 aldex.stripchart(aldex.out=x.all, taxa.level="genus", x.axis="diff.btw", cex=0.8, cutoff=0.1)
 aldex.stripchart(aldex.out=x.all, taxa.level="genus", x.axis="effect", cex=0.8, cutoff=0.1)
 aldex.stripchart(aldex.out=x.all, taxa.level="phylum", x.axis="diff.btw", cex=0.8, cutoff=0.1)
+
+# you can save any plot by doing
+pdf("my_plot.pdf")
+aldex.stripchart
+dev.off()
 ````
