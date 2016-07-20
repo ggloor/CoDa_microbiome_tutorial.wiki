@@ -54,8 +54,8 @@ aldex.stripchart <- function(
 
 Now we can do a couple of exploratory plots. You can play with the variables a bit. 
 
-* **Q** _What can we observe about membership in each sample type?_
-* **Q** _How can grouping up be misleading?_
+* **Q:** _What can we observe about membership in each sample type?_
+* **Q:** _How can grouping up be misleading?_
 
 ````r
 aldex.stripchart(aldex.out=x.all, group.label="genus", x.axis="diff.btw", cex=0.8, cutoff=0.1)
