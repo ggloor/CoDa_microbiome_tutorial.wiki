@@ -1,6 +1,6 @@
 Load the ALDEx library (needs to have been previously installed)
 We also include a set of predefined colours
-````
+````r
 library(ALDEx2)
 library(graph)
 source("chunk/R/propr-functions.R")
@@ -15,7 +15,7 @@ colours <- c("indianred1", "steelblue3",  "skyblue1", "mediumorchid","royalblue4
 
 ````
 We will use the same random table from before (d.r) and make a copy for ALDEx
-````
+````r
 aldex.in<-d.r
 # Keep only those OTUs with a mean count of less than 1 for this exercise
 # Remove OTUs <= mean read count
@@ -27,7 +27,7 @@ d.1 <- data.frame(d.r[which(apply(d.r, 1, function(x){mean(x)}) > count),],
 Generate a distribution of clr values. This is by Monte-Carlo sampling from a Dirichlet distribution, and is a good estimate for random sampling of molecules from a large population into a set with a set number of molecules. 
 
 Then calculate the phi statistic. This is a strength of association measure, and small values mean that the ratios between the OTUs are close to a constant in all samples.
-````
+````r
 # this is the main ALDEx function for all downstream analyses
 # mc.samples=128 is often sufficient. 
 # This is the number of Monte-Carlo samples from the Dirichlet distribution
@@ -39,7 +39,7 @@ d.sma.df <- propr.aldex.phi(x)
 
 The next functions are from igraph. Learning how to manipulate graphical objects is a complete course in itself! This set of functions generates a connectivity graph for the taxa with low phi values. In the HMP oral dataset it is common to find pairs of OTUs from the same genera, likely indicating suboptimal OTU clustering. It is less common to find clusters of mixed taxon clusters. In practice the taxon cutoff can be very low for transcriptomes and somewhat higher for microbiomes. Somewhere between 0.2 and 0.3 is a good place to start, and you should play with the cutoff a bit.
 
-````
+````r
 # choose a cutoff.  
 phi.cutoff <- 0.25
 
@@ -74,7 +74,7 @@ plot(g, vertex.size=5, vertex.color=rgb(0,0,0,0.2), vertex.frame.color="white")
 
 Now we will add these taxa to a biplot made from this dataset. We must regenerate the clr object from data that has had 0 values replaced. 
 
-````
+````r
 # this is exactly the same procedure as for the biplot example, 
 # just a larger table
 library(zCompositions)
