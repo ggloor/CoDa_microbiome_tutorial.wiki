@@ -14,6 +14,7 @@ taxon <- read.table("data/ak_vs_op_taxon.txt", sep="\t", header=T, row.names=1)
 - `stringsAsFactors=F, quote = "", check.names=F` these are here for parsing
 - `row.names=1` we are using the OTU IDs as rownames
 - `comment.char=""` this ignores the comment # in the headers
+- `check.names=F` this tells R not to modify our column and rowans starting with a numeric
 
 Whenever you import a data table, you'll want to inspect it to ensure the data looks correct. Try some of the following commands:
 
