@@ -22,31 +22,38 @@ dim(d)
 nrow(d)
 colnames(d)
 ````
+**Q:** _How many samples are there in this data table? How many OTUs?_
 
 We are going to generate a smaller random set of samples, and then filter our OTU table to remove very low count reads and zeros.
 
-Count the number of zeros in the table: 
-`sum(d == 0)`
-
-Since there are lots of zeros in this table, we should filter out low abundance OTUs. There are a number of ways you could filter [some examples here](https://github.com/mmacklai/16S/blob/master/manipulating_counts_table.md)
 
 ````r
 # get a small sample of the data so that we are working with a manageable table size
-# working with the full table for some manipulations can take up to 5 minutes, so we are going to keep this quick
+# working with the full table for some manipulations can take up to 5 minutes, so we are going to keep this quick.
 
 # get the columns containing the two groups
+# Grep can search and match strings. In this case, we are searching the column headers for samples named with "ak" or "op"
 ak <- grep("ak", colnames(d))
 op <- grep("op", colnames(d))
 
 # pull a random sample of 10 each
 d.r <- data.frame(d[,sample(ak, 10)], d[,sample(op, 10)])
 
-# Remove OTUs <= mean read count
-count <- 10
-d.1 <- data.frame(d.r[which(apply(d.r, 1, function(x){mean(x)}) > count),], check.names=F)
-
-# how many OTUs are left?
+# We now have 10 "ak" samples and 10 "op" samples in a new data frame called "d.r"
 ````
+Count the number of zeros in the table:  
+`sum(d.r == 0)`
+
+Since there are lots of zeros in this table, we should filter out low abundance OTUs. There are a number of ways you could filter [some examples here](https://github.com/mmacklai/16S/blob/master/manipulating_counts_table.md)
+
+````r
+# Remove OTUs with a mean read count across all samples less than or equal to our cutoff
+# Note: we are now working with our subsampled data frame (d.r), the original data (d) remains unaltered
+count <- 10 #this is the chosen cutoff
+d.1 <- data.frame(d.r[which(apply(d.r, 1, function(x){mean(x)}) > count),], check.names=F)
+````
+**Q:** _How many OTUs are left?_
+
 Now we will transform the data. We are using the the centred log-ratio, or CLR (Aitchison).One of the issues when working with proportions, relative abundances or normalized counts is that the differences between OTU values is not linear. This will turn our read counts into a ratio abundance (abundance as a ratio to the geometric mean of all OTUs per sample). This will allow us to retain the relationships between the individual components, but also puts the data in linear space where we can perform familiar statistics (and not violate CoDa). 
 
 We are taking a log so the zeros must be replaced with an estimate value
