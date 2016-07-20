@@ -69,7 +69,7 @@ aldex.stripchart
 dev.off()
 ````
 
-###Part 2: barographs
+###Part 2: an example barograph at the genus level
 
 ````
 # get a vector of genus names in the same order as in the dataset
