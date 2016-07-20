@@ -7,7 +7,7 @@
 * [Part 4: OTU Correlations with Phi](https://github.com/ggloor/CoDa_microbiome_tutorial/wiki/Part-4:-OTU-Correlations-with-Phi)
 
 ***
-### Readings
+### Pre-Course Readings
 * [The data we have: multivariate compositional data](https://github.com/ggloor/CoDa_microbiome_tutorial/blob/master/multi_comp.pdf)
 * [CoDa and sequencing](https://github.com/ggloor/CoDa_microbiome_tutorial/blob/master/coda_seq.pdf)
 
