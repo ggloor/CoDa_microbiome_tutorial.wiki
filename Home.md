@@ -22,7 +22,9 @@ The workshop will focus on hands-on application of three main methods.
 3. Examination of differential abundance under a compositional approach using the ALDEx2 tool.
 
 ***
-#### Pre-course readings
+#### Pre-course
 
-* [The data we have: multivariate compositional data](https://github.com/ggloor/Host_Microbe_2016/blob/master/multi_comp.pdf)
-* [CoDa and sequencing](https://github.com/ggloor/Host_Microbe_2016/blob/master/coda_seq.pdf)
+Before the course, please read the materials listed on the sidebar for background.
+
+You should already have a working version of R installed on your laptop, and be able to load the required packages (see "Before we begin" and "Setup" for instructions)
+
