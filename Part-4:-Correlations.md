@@ -2,7 +2,7 @@ Load the ALDEx library (needs to have been previously installed)
 We also include a set of predefined colours
 ````r
 library(ALDEx2)
-library(graph)
+library(igraph)
 source("chunk/R/propr-functions.R")
 
 colours <- c("indianred1", "steelblue3",  "skyblue1", "mediumorchid","royalblue4", "olivedrab3",
@@ -14,9 +14,8 @@ colours <- c("indianred1", "steelblue3",  "skyblue1", "mediumorchid","royalblue4
 )
 
 ````
-We will use the same random table from before (d.r) and make a copy for ALDEx
+We will use the same random table from before (d.r)
 ````r
-aldex.in<-d.r
 # Keep only those OTUs with a mean count of less than 1 for this exercise
 # Remove OTUs <= mean read count
 count <- 1
