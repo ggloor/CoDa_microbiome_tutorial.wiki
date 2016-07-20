@@ -18,12 +18,11 @@ taxon <- read.table("data/ak_vs_op_taxon.txt", sep="\t", header=T, row.names=1)
 
 Whenever you import a data table, you'll want to inspect it to ensure the data looks correct. Try some of the following commands:
 
-````r
-head(d)
-dim(d)
-nrow(d)
-colnames(d)
-````
+* `head(d)`
+* `dim(d)`
+* `nrow(d)`
+* `colnames(d)`
+
 **Q:** _How many samples are there in this data table? How many OTUs?_
 
 
