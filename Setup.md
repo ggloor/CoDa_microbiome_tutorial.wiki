@@ -31,7 +31,9 @@ And then
 library(zCompositions)
 ````
 
-Our data files are expected to be in a very simple format. Please ensure that they are in the following format if you are using your own data.
+Our data files are expected to be in a very simple format. Please ensure that they are in the following format if you are using your own data. 
+
+### It is absolutely essential to bring tables of raw OTU counts and NOT tables of proportions or normalized abundances!
 
 The OTU table should be a tab-delimited file with the OTU names as row-names and the sample identifiers as column names. Make a special effort to have row and sample names simple with no spaces, or any characters that are not letters, numbers or the underscore character. It is simplest if your row and column names start with a letter, but this is not mandatory.
 
