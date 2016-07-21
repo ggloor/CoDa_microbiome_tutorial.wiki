@@ -1,10 +1,14 @@
-Load the ALDEx library (needs to have been previously installed)
+Load the libraries (needs to have been previously installed)
 We also include a set of predefined colours
 ````r
+# Load the libraries
 library(ALDEx2)
 library(igraph)
+
+# Import the Phi function
 source("chunk/R/propr-functions.R")
 
+# List of colours for plotting
 colours <- c("indianred1", "steelblue3",  "skyblue1", "mediumorchid","royalblue4", "olivedrab3",
    "pink", "#FFED6F", "mediumorchid3", "ivory2", "tan1", "aquamarine3", "#C0C0C0",
     "mediumvioletred", "#999933", "#666699", "#CC9933", "#006666", "#3399FF",
@@ -14,29 +18,34 @@ colours <- c("indianred1", "steelblue3",  "skyblue1", "mediumorchid","royalblue4
 )
 
 ````
-We will use the same random table from before (d.r)
+We will use the same random table from before (`d.r`)
 ````r
-# Keep only those OTUs with a mean count of less than 1 for this exercise
+# Keep only those OTUs with a mean count of less than 1 for this exercise (this is the same cutoff we used for ALDEx)
 # Remove OTUs <= mean read count
 count <- 1
 d.1 <- data.frame(d.r[which(apply(d.r, 1, function(x){mean(x)}) > count),], 
     check.names=F)
 ````
 
-Generate a distribution of clr values. This is by Monte-Carlo sampling from a Dirichlet distribution, and is a good estimate for random sampling of molecules from a large population into a set with a set number of molecules. 
+#### Generate a distribution of clr values
+This is by Monte-Carlo sampling from a Dirichlet distribution, and is a good estimate for random sampling of molecules from a large population into a set with a set number of molecules. 
 
-Then calculate the phi statistic. This is a strength of association measure, and small values mean that the ratios between the OTUs are close to a constant in all samples.
 ````r
 # this is the main ALDEx function for all downstream analyses
 # mc.samples=128 is often sufficient. 
 # This is the number of Monte-Carlo samples from the Dirichlet distribution
 x <- aldex.clr(d.1, mc.samples=128, verbose=TRUE)
-
+````
+#### Then calculate the phi statistic
+This is a strength of association measure, and small values mean that the ratios between the OTUs are close to a constant in all samples.
+````r
 # propr: calculate the phi statistic.
 d.sma.df <- propr.aldex.phi(x)
 ````
 
-The next functions are from igraph. Learning how to manipulate graphical objects is a complete course in itself! This set of functions generates a connectivity graph for the taxa with low phi values. In the HMP oral dataset it is common to find pairs of OTUs from the same genera, likely indicating suboptimal OTU clustering. It is less common to find clusters of mixed taxon clusters. In practice the taxon cutoff can be very low for transcriptomes and somewhat higher for microbiomes. Somewhere between 0.2 and 0.3 is a good place to start, and you should play with the cutoff a bit.
+The next functions are from `igraph`. Learning how to manipulate graphical objects is a complete course in itself! This set of functions generates a connectivity graph for the taxa with low phi values. In the HMP oral dataset it is common to find pairs of OTUs from the same genera, likely indicating suboptimal OTU clustering. It is less common to find clusters of mixed taxon clusters. In practice the taxon cutoff can be very low for transcriptomes (functional units) and somewhat higher for microbiomes (16S OTUs). Somewhere between 0.2 and 0.3 is a good place to start, and you should play with the cutoff a bit.
+
+Try looking at `summary(d.sma.df$phi)` or `quantile(d.sma.df$phi, probs=c(0.01, 1))` to see the distribution of your Phi values
 
 ````r
 # choose a cutoff.  
@@ -71,12 +80,13 @@ V(g)$name <- gsub("(^[A-Za-z]{3}).+", "\\1", as.vector(taxon[names(V(g)),"genus"
 plot(g, vertex.size=5, vertex.color=rgb(0,0,0,0.2), vertex.frame.color="white")
 ````
 
-Now we will add these taxa to a biplot made from this dataset. We must regenerate the clr object from data that has had 0 values replaced. 
+Now we will add these associated taxa networks to a biplot made from this dataset. We must regenerate the clr object from data that has had 0 values replaced. 
 
 ````r
 # this is exactly the same procedure as for the biplot example, 
 # just a larger table
 library(zCompositions)
+
 d.czm <- cmultRepl(t(d.1),  label=0, method="CZM")
 d.clr <- t(apply(d.czm, 1, function(x){log(x) - mean(log(x))}))
 d.pcx <- prcomp(d.clr)
