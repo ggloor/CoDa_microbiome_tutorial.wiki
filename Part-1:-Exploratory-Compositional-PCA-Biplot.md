@@ -22,7 +22,7 @@ Whenever you import a data table, you'll want to inspect it to ensure the data l
 * `dim(d)`
 * `nrow(d)`
 * `colnames(d)`
-
+* `d[1:3,1:5]` # display the first 3 rows and first 5 columns of the data
 **Q:** _How many samples are there in this data table? How many OTUs?_
 
 
