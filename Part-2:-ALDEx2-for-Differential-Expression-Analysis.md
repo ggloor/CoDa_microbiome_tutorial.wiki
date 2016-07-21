@@ -6,14 +6,16 @@ We will use the same subsampled table from before (`d.r`), but use a more lenien
 # We will keep more OTUs for this exercise by using a lower cutoff
 # Remove OTUs <= mean read count
 count <- 1
-aldex.in <- data.frame(d.r[which(apply(d.r, 1, function(x){mean(x)}) > count),], check.names=F)
+aldex.in <- data.frame(d.r[which(apply(d.r, 1, function(x){mean(x)}) > count),], 
+    check.names=F)
 
 ````
 Make a vector of conditions. This must be in the same order and the same number as the columns (samples) of the input table (aldex.in)
 ````r
 # Make a list of the number of ak samples and the number of op samples
-# NOTE: This only works if all your samples are ordered with one group first and the other group following
-#     If your table is not set up this way, you will have to order the columns
+# NOTE: This only works if all your samples are ordered with one group 
+# first and the other group following
+# If your table is not set up this way, you will have to order the columns
 
 ak<-rep("ak", length(grep("ak", colnames(aldex.in))))
 op<-rep("op", length(grep("op", colnames(aldex.in))))
@@ -28,10 +30,11 @@ conds<-c(ak,op)
 #conds<-c(rep("ak", length(grep("ak", colnames(aldex.in)))), rep("op", length(grep("op", colnames(aldex.in)))))
 ````
 
-Generate a distribution of clr values. This is by Monte-Carlo sampling from a Dirichlet distribution, which is a good estimate for random sampling of molecules from a large population. This estimate gives us a range of clr values for zero count OTUs, rather than a constant point estimate we used in the biplots (CZM estimation)
+Generate a distribution of clr values. This is by Monte-Carlo sampling from a Dirichlet distribution, which is a good estimate for random sampling of molecules from a large population. This estimate gives us a range of clr values for all OTUs, including those with a count of 0. Bayesian language, we are using the actual data as a prior to calculate a posterior distribution of the data. This approach, is usually more accurate than using the point estimates we used in the biplots (CZM estimation)
 ````r
 # This is the main ALDEx function for all downstream analyses
-# mc.samples=128 is often sufficient. This is the number of Monte-Carlo samples from the Dirichlet distribution
+# This is the number of Monte-Carlo samples from the Dirichlet distribution
+# mc.samples=128 is often sufficient. 
 x <- aldex.clr(aldex.in, mc.samples=128, verbose=TRUE)
 ````
 Perform t-test between conditions (ak vs op)
@@ -67,12 +70,16 @@ dev.off()
 Find significant OTUs by p-value, and effect size cutoff
 Welches t-test and Wilcoxon rank-sum non-parametric test are both supported
 ````r
-# Get the OTUs with a Benjamini-Hochberg corrected p-value less than 0.05, AND an effect size greater than 1
-# OTUs with a higher relative abundance in op will have positive effect values, OTUs higher in op will have negative effect values
+# Get the OTUs with a Benjamini-Hochberg corrected p-value less than 0.05, 
+# AND an effect size greater than 1
+# OTUs with a higher relative abundance in op will have positive effect 
+# values, OTUs higher in ak will have negative effect values
+# we can use Wilcoxon test results: wi.eBH, or raw p values (wi.ep, we.ep)
+# from either test
 sig.ak <- rownames(x.all)[which(x.all$we.eBH < 0.05 & x.all$effect < -1)]
 sig.op <- rownames(x.all)[which(x.all$we.eBH < 0.05 & x.all$effect > 1)]
 
-# What are the taxa that are significant?
+# What are the taxa that are significantly different?
 # Using the OTU names, we can get the taxonomy from our taxon table
 taxon[sig.ak,]
 
