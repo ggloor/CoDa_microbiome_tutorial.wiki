@@ -14,8 +14,7 @@ In R, you load your OTU table into a `data frame`. You need to have some idea of
 
 ````r
 # This is the read counts table
-d<-read.table("data/ak_vs_op.txt", header=T, sep="\t", stringsAsFactors=F, 
-    quote = "", check.names=F, row.names=1, comment.char="")
+d<-read.table("data/ak_vs_op.txt", header=T, sep="\t", stringsAsFactors=F, quote = "", check.names=F, row.names=1, comment.char="")
 #This is the corresponding taxonomy information for the OTUs in the read counts table
 taxon <- read.table("data/ak_vs_op_taxon.txt", sep="\t", header=T, row.names=1)
 
