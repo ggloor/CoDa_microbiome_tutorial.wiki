@@ -181,7 +181,7 @@ for (k in 2:11) {
 # plot the results. Higher is better and suggests 2 groups
 plot(nclusters, type="h", xlab="k clusters", ylab="CH index")
 
-# make a vector of the optimal cluster	
+# make a vector of the optimal cluster with k=2	
 data.cluster <- as.vector(pam(dist.d1.clr, k)$cluster)
 
 # pcoa analysis using the Aitchison distance calculated for the 
@@ -189,7 +189,7 @@ data.cluster <- as.vector(pam(dist.d1.clr, k)$cluster)
 # this is an ade4 function
 obs.pcoa=dudi.pco(dist.d1.clr, scannf=F, nf=3)
 # plot the pico
-s.class(obs.pcoa$li, fac=as.factor(data.cluster), grid=F, col=c(2,4)) 
+s.class(obs.pcoa$li, fac=as.factor(data.cluster), grid=F, col=seq(1:k)) 
 
 # add text labels 
 text(obs.pcoa$li,labels=colnames(d1.clr),cex=0.8)
