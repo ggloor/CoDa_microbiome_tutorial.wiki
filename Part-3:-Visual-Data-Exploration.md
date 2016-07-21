@@ -154,7 +154,7 @@ legend(x="center", legend=tax.abund, col=colours, lwd=5, cex=0.8, border=NULL)
 
 Part 3: Principal co-ordinates plots
 ----
-This is similar to the famous Enterotypes paper: Arumugam, M., Raes, J., et al. (2011) Enterotypes of the human gut microbiome, Nature, doi://10.1038/nature09944
+This is similar to the famous Enterotypes paper: Arumugam, M., Raes, J., et al. (2011) Enterotypes of the human gut microbiome, Nature, doi://10.1038/nature09944. The main difference is that we are using the Aitchison distance (Euclidian distance of the clr values) rather than a Jensen-Shannon distance.
 
 ````r
 # from enterotypes tutorial
