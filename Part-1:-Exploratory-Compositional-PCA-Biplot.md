@@ -68,7 +68,8 @@ Now we will transform the data. We are using the the centred log-ratio, or CLR (
 We are taking a log so the zeros must be replaced with an estimate value
 ````r
 # samples must be ROWS, so the data frame will be transposed using t()
-# These functions are from the zCompositons package, remember to load it!: library(zCompositions)!
+# These functions are from the zCompositons package, 
+# remember to load it!: library(zCompositions)!
 d.czm <- cmultRepl(t(d.1),  label=0, method="CZM")
 ```
 Calculate the CLR
@@ -115,7 +116,8 @@ points <- c(rep(".", length(dimnames(d.pcx$rotation)[[1]])))
 
 # We can also make the samples as points instead of labels
 
-samples <- c(rep("A", length(grep("ak",rownames(d.pcx$x)))), rep("O", length(grep("op",rownames(d.pcx$x)))) )
+samples <- c(rep("A", length(grep("ak",rownames(d.pcx$x)))), 
+    rep("O", length(grep("op",rownames(d.pcx$x)))) )
 
 # Color and text size for labels and points (vector of 2)
 #   The first is the sample lables, the second is the points (OTUs). 
@@ -133,6 +135,7 @@ biplot(d.pcx, cex=size, col=col, var.axes=T,
 It's ALWAYS important to keep checking your data. Try:
 ````r
 summary(d.pcx)
+str(d.pcx)
 ````
 We can also generate a screeplot:  
 `screeplot(d.pcx)`
