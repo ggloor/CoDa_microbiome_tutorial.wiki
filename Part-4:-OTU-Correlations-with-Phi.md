@@ -1,5 +1,6 @@
-Load the libraries (needs to have been previously installed)
-We also include a set of predefined colours
+Phi is statistic to measure the association between features in CoDa space....
+[more introduction, reference to paper]
+
 ````r
 # Load the libraries
 library(ALDEx2)
