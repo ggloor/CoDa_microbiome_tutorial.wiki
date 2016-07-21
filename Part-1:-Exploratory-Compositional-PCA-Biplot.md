@@ -3,7 +3,8 @@ In R, you load your OTU table into a `data frame`. You need to have some idea of
 
 ````r
 # This is the read counts table
-d<-read.table("data/ak_vs_op.txt", header=T, sep="\t", stringsAsFactors=F, quote = "", check.names=F, row.names=1, comment.char="")
+d<-read.table("data/ak_vs_op.txt", header=T, sep="\t", stringsAsFactors=F, 
+    quote = "", check.names=F, row.names=1, comment.char="")
 #This is the corresponding taxonomy information for the OTUs in the read counts table
 taxon <- read.table("data/ak_vs_op_taxon.txt", sep="\t", header=T, row.names=1)
 
@@ -32,10 +33,12 @@ We are going to generate a smaller random set of samples, and then filter our OT
 
 ````r
 # get a small sample of the data so that we are working with a manageable table size
-# working with the full table for some manipulations can take up to 5 minutes, so we are going to keep this quick.
+# working with the full table for some manipulations can take up to 5 minutes, 
+# so we are going to keep this quick.
 
 # get the columns containing the two groups
-# Grep can search and match strings. In this case, we are searching the column headers for samples named with "ak" or "op"
+# Grep can search and match strings. In this case, we are searching the 
+# column headers for samples named with "ak" or "op"
 ak <- grep("ak", colnames(d))
 op <- grep("op", colnames(d))
 
@@ -51,7 +54,8 @@ Since there are lots of zeros in this table, we should filter out low abundance 
 
 ````r
 # Remove OTUs with a mean read count across all samples less than or equal to our cutoff
-# Note: we are now working with our subsampled data frame (d.r), the original data (d) remains unaltered
+# Note: we are now working with our subsampled data frame (d.r), 
+# the original data (d) remains unaltered
 
 count <- 10 #this is the chosen cutoff
 d.1 <- data.frame(d.r[which(apply(d.r, 1, function(x){mean(x)}) > count),], check.names=F)
