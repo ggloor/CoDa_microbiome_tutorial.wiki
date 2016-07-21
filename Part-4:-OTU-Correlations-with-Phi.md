@@ -118,3 +118,7 @@ labels = gsub("(^[A-Za-z]{3}).+", "\\1", taxon[rownames(big)[big$cluster==i],"ge
 abline(h=0, lty=2, col=rgb(0,0,0,0.1))
 abline(v=0, lty=2, col=rgb(0,0,0,0.1))
 ````
+
+***
+* **Q:** _What cutoff did you choose and why?_
+* **Q:** _All the associations from Phi are positive. Do you know why there are no negative associations?_
