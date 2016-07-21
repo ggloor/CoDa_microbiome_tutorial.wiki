@@ -1,3 +1,12 @@
+ALDEx is a tool developed for differential expression analysis using principles of CoDa.....
+
+#### References
+* [ALDEx2 Bioconductor page](https://bioconductor.org/packages/release/bioc/html/ALDEx2.html)
+* Fernandes, Andrew D., et al. "Unifying the analysis of high-throughput sequencing datasets: characterizing RNA-seq, 16S rRNA gene sequencing and selective growth experiments by compositional data analysis." Microbiome 2.1 (2014): 1. (https://microbiomejournal.biomedcentral.com/articles/10.1186/2049-2618-2-15)
+* Fernandes, Andrew D., et al. "ANOVA-like differential expression (ALDEx) analysis for mixed population RNA-Seq." PLoS One 8.7 (2013): e67019. (http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0067019)
+
+***
+
 Load the ALDEx library (needs to have been previously installed)  
 `library(ALDEx2)`
 
