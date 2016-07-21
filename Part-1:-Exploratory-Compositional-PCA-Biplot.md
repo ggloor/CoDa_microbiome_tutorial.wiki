@@ -58,7 +58,8 @@ Since there are lots of zeros in this table, we should filter out low abundance 
 # the original data (d) remains unaltered
 
 count <- 10 #this is the chosen cutoff
-d.1 <- data.frame(d.r[which(apply(d.r, 1, function(x){mean(x)}) > count),], check.names=F)
+d.1 <- data.frame(d.r[which(apply(d.r, 1, function(x){mean(x)}) > count),], 
+    check.names=F)
 ````
 **Q:** _How many OTUs are left?_
 
