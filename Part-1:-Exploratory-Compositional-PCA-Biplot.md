@@ -9,6 +9,8 @@ Ann Epidemiol. 2016 May;26(5):322-9. doi: 10.1016/j.annepidem.2016.03.003. (http
 
 * Aitchison J, Greenacre M. Biplots of Compositional Data. Journal of the Royal Statistical Society: Series C 2002 51(4): 375-392 (http://onlinelibrary.wiley.com/doi/10.1111/1467-9876.00275/abstract)
 
+***
+
 #### Read in the data table
 In R, you load your OTU table into a `data frame`. You need to have some idea of what your table looks like before attempting to import. You may want to open the table in Excel to see what format it has and what headers. We will import both an OTU table and a table with corresponding taxon names. The OTU table is derived from the HMP oral dataset and was produced using the code in chunk/setup.R.
 
