@@ -2,7 +2,13 @@ Before we start, we need a working directory.
 
 Make a directory (folder) in a place where you can output files. For example, in your Documents folder.
 
-Next, download the otu_table from data to your working directory
+Next, we recommend you download the entire GitHub repository to your working directory so that you have all the code examples and data.
+
+Go [here](https://github.com/ggloor/CoDa_microbiome_tutorial) And download the zip file. Decompress the file in your working directory.
+
+![](https://github.com/ggloor/CoDa_microbiome_tutorial/blob/master/download.jpg)
+
+
 
 Now open R (or RStudio) and set your working directory by typing the commands in your Console:
 ````r
