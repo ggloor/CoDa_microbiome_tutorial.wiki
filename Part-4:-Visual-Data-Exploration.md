@@ -7,7 +7,6 @@ We will show how to use the clr values, and the ALDEx output to generate bar plo
 * [Stripchart](#part-1-generating-strip-charts-showing-difference-by-taxonomic-level)
 * [Barplot](#part-2-an-example-bargraph-at-the-genus-level)
 * [Principal Co-ordinates Plot (PCoA)](#part-3-principal-co-ordinates-plots-similar-to-those-found-in)
-
 ***
 
 
@@ -131,6 +130,9 @@ d1.P <- d1.P.u[new.order,]
 d1.clr <- apply(d1.P, 2, function(x){log2(x) - mean(log2(x))})
 dist.d1.clr <- dist(t(d1.clr), method="euclidian")
 clust.d1 <- hclust(dist.d1.clr, method="average")
+
+# standard colour scheme (Jean Macklaim)
+colours <- c("steelblue3", "skyblue1", "indianred1", "mediumpurple1", "olivedrab3", "pink", "#FFED6F", "mediumorchid3", "ivory2", "tan1", "aquamarine3", "#C0C0C0", "royalblue4", "mediumvioletred", "#999933", "#666699", "#CC9933", "#006666", "#3399FF", "#993300", "#CCCC99", "#666666", "#FFCC66", "#6699CC", "#663366", "#9999CC", "#CCCCCC", "#669999", "#CCCC66", "#CC6600", "#9999FF", "#0066CC", "#99CCCC", "#999999", "#FFCC00", "#009999", "#FF9900", "#999966", "#66CCCC", "#339966", "#CCCC33", "#EDEDED")
 
 # setup a new plot
 # location parameters are (x1,x2,y1,y2)
