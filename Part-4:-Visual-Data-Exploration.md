@@ -6,7 +6,7 @@ We will show how to use the clr values, and the ALDEx output to generate bar plo
 #### Table of Contents
 * [Stripchart](#part-1-generating-strip-charts-showing-difference-by-taxonomic-level)
 * [Barplot](#part-2-an-example-bargraph-at-the-genus-level)
-* [Principal Co-ordinates Plot (PCoA)](#part-3-principal-co-ordinates)
+* [Principal Co-ordinates Plot (PCoA)](#part-3-principal-co-ordinates-plots)
 
 ***
 
