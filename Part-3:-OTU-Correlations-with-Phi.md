@@ -23,7 +23,7 @@ colours <- c("indianred1", "steelblue3",  "skyblue1", "mediumorchid","royalblue4
 ````
 We will use the same random table from before (`d.r`)
 ````r
-# Keep only those OTUs with a mean count of less than 1 for this exercise (this is the same cutoff we used for ALDEx)
+# Keep only those OTUs with a mean count of greater than 1 for this exercise (this is the same cutoff we used for ALDEx)
 # Remove OTUs <= mean read count
 count <- 1
 d.1 <- data.frame(d.r[which(apply(d.r, 1, function(x){mean(x)}) > count),], 
