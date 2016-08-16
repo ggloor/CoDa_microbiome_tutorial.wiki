@@ -179,3 +179,14 @@ pdf("PCA_plot.pdf")
 # The plotting code goes here
 dev.off()
 ````
+
+***
+You should also try a dendrogram
+```r
+hc <- hclust(dist(d.clr))
+plot(hc)
+
+#line up labels
+plot(hc, hang=-1)
+```
+**Q:** _How does this compare to the biplot?_
