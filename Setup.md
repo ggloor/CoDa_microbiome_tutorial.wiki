@@ -30,11 +30,11 @@ setwd("/Users/User Name/Documents/FOLDER")
 #### Load packages
 We need to load the packages we'll be using. You will have had to previously installed the packages.
 ````r
-library(compositions)
+library("compositions")
 ````
 And then
 ````r
-library(zCompositions)
+library("zCompositions")
 ````
 
 
