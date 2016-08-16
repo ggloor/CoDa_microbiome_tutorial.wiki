@@ -185,6 +185,7 @@ You should also try a dendrogram
 ```r
 hc <- hclust(dist(d.clr))
 plot(hc)
+# We are using default parameters (dist=euclidean, hclust=complete linkage)
 
 #line up labels
 plot(hc, hang=-1)
