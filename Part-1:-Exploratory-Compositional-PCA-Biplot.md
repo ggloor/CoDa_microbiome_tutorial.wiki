@@ -137,9 +137,7 @@ samples <- c(rep("A", length(grep("ak",rownames(d.pcx$x)))),
 #   The first is the sample lables, the second is the points (OTUs). 
 col=c("black",rgb(1,0,0,0.2))
 size=c(0.5, 2) #Relative scale, 1 is 100%
-````
 
-````r
 # Add all the label information into the biplot code
 biplot(d.pcx, cex=size, col=col, var.axes=T,
     xlab=PC1, ylab=PC2,
