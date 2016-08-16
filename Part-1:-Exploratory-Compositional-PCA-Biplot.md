@@ -114,8 +114,8 @@ Let's plot the CoDa PCA biplot
 
 ````r
 # The basic biplot function:
-
-biplot(d.pcx, var.axes=T, scale=0)
+# Plus we are printing the variance explained on the axes labels (as calculated before)
+biplot(d.pcx, var.axes=T, scale=0, xlab=PC1, ylab=PC2)
 ````
 - `scale=0` will scale the plot based on the samples. Use `scale=1` to scale based on features
 - `var.axes=T` If TRUE the second set of points have arrows representing them as (unscaled) axes
