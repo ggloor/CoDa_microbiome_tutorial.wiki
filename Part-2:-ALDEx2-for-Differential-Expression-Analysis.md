@@ -8,7 +8,7 @@ ALDEx is a tool developed for differential expression analysis using principles 
 ***
 
 Load the ALDEx library (needs to have been previously installed)  
-`library(ALDEx2)`
+`library("ALDEx2")`
 
 We will use the same subsampled table from before (`d.r`), but use a more lenient cutoff for our OTUs
 ````r
