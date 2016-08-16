@@ -29,9 +29,9 @@ For Mac :
 - We will need several specific packages to do CoDa analysis
 - You will type (or copy and paste) this in your console
 
-`install.packages(compositions)`  
-`install.packages(zCompositions)`  
-`install.packages(igraph)`  
+`install.packages("compositions")`  
+`install.packages("zCompositions")`  
+`install.packages("igraph")`  
 
 - We will also need ALDEx2 via Bioconductor. Follow the installation [here](https://bioconductor.org/packages/release/bioc/html/ALDEx2.html)
 
