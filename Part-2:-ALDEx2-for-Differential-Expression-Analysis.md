@@ -68,13 +68,10 @@ write.table(x.all, file="aldex_output.txt", sep="\t", quote=F, col.names=NA)
 
 MA and MW (Effect) Plots
 ````r
-pdf("MA.pdf")
 aldex.plot(x.all, type="MA", test="welch")
-dev.off()
 
-pdf("MW.pdf")
 aldex.plot(x.all, type="MW", test="welch")
-dev.off()
+
 ````
 Find significant OTUs by p-value, and effect size cutoff
 Welches t-test and Wilcoxon rank-sum non-parametric test are both supported
