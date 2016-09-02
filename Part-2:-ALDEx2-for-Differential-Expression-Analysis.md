@@ -59,7 +59,7 @@ x.effect <- aldex.effect(x, conds, include.sample.summary=FALSE, verbose=TRUE)
 ````
 Combine the results in one table
 ````r
-x.all <- data.frame(x.tt, x.effect)
+x.all <- data.frame(x.tt, x.effect, stringsAsFactors=FALSE)
 ````
 Write a .txt table with your results
 ````r
