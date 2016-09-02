@@ -55,7 +55,7 @@ ak <- grep("ak", colnames(d))
 op <- grep("op", colnames(d))
 
 # pull a random sample of 10 each
-d.r <- data.frame(d[,sample(ak, 10)], d[,sample(op, 10)])
+d.r <- data.frame(d[,sample(ak, 10)], d[,sample(op, 10)], stringsAsFactors=FALSE)
 
 # We now have 10 "ak" samples and 10 "op" samples in a new data frame called "d.r"
 ````
