@@ -1,14 +1,16 @@
 ### Welcome
 
-Welcome to the **CoDaSeq workshop** at [Exploring Human Host-Microbiome Interactions in Health and Disease](https://registration.hinxton.wellcome.ac.uk/events/item.aspx?e=582), Wednesday September 7th from 9:30am to 12pm.
+Welcome to the **CoDaSeq workshop** 
 
-This workshop will be hosted and instructed by:
+This was presented at at [Exploring Human Host-Microbiome Interactions in Health and Disease](https://registration.hinxton.wellcome.ac.uk/events/item.aspx?e=582), Wednesday September 7th 2016 from 9:30am to 12pm.
+
+Instructors:
 
 **Greg Gloor**  
 Professor at the University of Western Ontario  
 http://ggloor.github.io
 
-And assisted by:
+And
 
 **Jean Macklaim**  
 Postdoctoral Fellow at the University of Western Ontario  
