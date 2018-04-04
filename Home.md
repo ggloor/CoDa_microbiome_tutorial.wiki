@@ -28,7 +28,7 @@ The workshop will focus on hands-on application of three main methods.
 1. Exploratory data analysis using the compositional PCA biplot which shows the variance in both the samples and the genes on one plot.
 2. Determination and removal of outlier samples
 2. Examination of differential abundance under a compositional approach using the ALDEx2 tool.
-3. Proper correlation and association analysis using the propr tool.
+3. Association analysis using the propr tool, including differential association.
 4. Visual and exploratory examination of the data
 
 ### Before the Workshop
