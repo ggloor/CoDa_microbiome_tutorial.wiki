@@ -50,23 +50,14 @@ Data files are expected to be in a very simple format. Please ensure that they a
 
 ### _It is absolutely essential that if you bring your own raw data that you bring tables of raw OTU counts and NOT tables of proportions or normalized abundances!_
 
-The OTU table should be a tab-delimited file with the OTU names as row-names and the sample identifiers as column names. Make a special effort to have row and sample names simple with no spaces, or any characters that are not letters, numbers or the underscore character. It is simplest if your row and column names start with a letter, but this is not mandatory.
+The data table should be a tab-delimited file with the gene names as row-names and the sample identifiers as column names. Make a special effort to have row and sample names simple with no spaces, or any characters that are not letters, numbers or the underscore character. It is simplest if your row and column names start with a letter, but this is not mandatory.
 
-The taxon table should be a tab-delimited file with row names matching (exactly!) the row names in the OTU table. A different order is fine, but they should match exactly! Column names should be taxonomic levels and be all lower case. 
-
-Example OTU and taxon tables are given below (note that spaces are used instead of tabs in this example).
+An example table is given below (note that spaces are used instead of tabs in this example).
 
 ````r
 # sample OTU table format
-OTU_IDs    A1    A20    A3    B6    B10 ...
+gene_IDs    A1    A20    A3    B6    B10 ...
 o1         10    100     3    59      9 ...
 o2          0      2     5    46      8 ...
 ...
-
-# sample taxon table format
-OTU_IDs    phylum            family               genus 
-o1         Proteobacteria    Neisseriaceae        Simonsiella
-o2         Fusobacteria      Fusobacteriaceae     Leptotrichia
-...
-
 ````
