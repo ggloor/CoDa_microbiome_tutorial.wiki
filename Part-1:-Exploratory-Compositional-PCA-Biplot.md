@@ -1,4 +1,4 @@
-Biplots summarize the variance relationships between OTUs, and distances between samples  in the data
+Biplots summarize the variance relationships between genes, and distances between samples  in the data
 #### References: 
 
 * Gloor GB, Reid G. Compositional analysis: a valid approach to analyze microbiome high-throughput sequencing data.
@@ -16,16 +16,14 @@ In R, you load your OTU table into a `data frame`. You need to have some idea of
 
 ````r
 # This is the read counts table
-d<-read.table("data/ak_vs_op.txt", header=T, sep="\t", stringsAsFactors=F, quote = "", check.names=F, row.names=1, comment.char="")
-#This is the corresponding taxonomy information for the OTUs in the read counts table
-taxon <- read.table("data/ak_vs_op_taxon.txt", sep="\t", header=T, row.names=1)
+d<-read.table("data/barton_agg.tsv", header=T, sep="\t", stringsAsFactors=F, quote = "", check.names=F, row.names=1, comment.char="")
 
 ````
 - `d` is the name we are using for our dataframe
 - `header=T` our table has a header row (with sample names)
 - `sep="\t"` The columns are tab-separated
 - `stringsAsFactors=F, quote = "", check.names=F` these are here for parsing
-- `row.names=1` we are using the OTU IDs as rownames
+- `row.names=1` we are using the gene IDs as rownames
 - `comment.char=""` this ignores the comment # in the headers
 - `check.names=F` this tells R not to modify our column and rownames starting with a numeric
 
@@ -37,7 +35,7 @@ Whenever you import a data table, you'll want to inspect it to ensure the data l
 * `colnames(d)`
 * `d[1:3,1:5]` # display the first 3 rows and first 5 columns of the data
 
-**Q:** _How many samples are there in this data table? How many OTUs?_
+**Q:** _How many samples are there in this data table? How many genes?_
 
 
 We are going to generate a smaller random set of samples, and then filter our OTU table to remove very low count reads and zeros.
