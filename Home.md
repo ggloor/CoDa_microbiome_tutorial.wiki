@@ -12,19 +12,23 @@ http://ggloor.github.io
 
 And
 
-**Jean Macklaim**  
-Postdoctoral Fellow at the University of Western Ontario  
+**Ionas Erb**  
+Postdoctoral Fellow at the Centre for Genomic Regulation 
+
+
+Based on a workshop developed by Jean Macklaim (see release V1)
 http://mmacklai.github.io
 
 ### The Workshop
 
-The intention of this workshop is to give participants a background in Compositional Data Analysis (CoDa) for microbiome studies. At the end of the workshop you will have been introduced to CoDa, why you'd use CoDa, and gain hands-on experience using CoDa analysis in R.
+The intention of this workshop is to give participants a background in Compositional Data Analysis (CoDa) for transcription studies. At the end of the workshop you will have been introduced to CoDa, why you'd use CoDa, and gain hands-on experience using CoDa analysis in R.
 
 The workshop will focus on hands-on application of three main methods.
 
-1. Exploratory data analysis using the compositional PCA biplot which shows the variance in both the samples and the taxa on one plot.
+1. Exploratory data analysis using the compositional PCA biplot which shows the variance in both the samples and the genes on one plot.
+2. Determination and removal of outlier samples
 2. Examination of differential abundance under a compositional approach using the ALDEx2 tool.
-3. Proper correlation and association analysis using the phi-metric.
+3. Proper correlation and association analysis using the propr tool.
 4. Visual and exploratory examination of the data
 
 ### Before the Workshop
