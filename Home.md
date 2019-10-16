@@ -17,7 +17,7 @@ Postdoctoral Fellow at the Centre for Genomic Regulation
 
 
 Based on a workshop developed by Jean Macklaim (see release V1)
-http://mmacklai.github.io
+https://github.com/jmmack
 
 ### The Workshop
 
